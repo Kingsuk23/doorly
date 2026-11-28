@@ -1,9 +1,6 @@
 'use client';
 
-import { toast } from '@/components/ui/toast';
-import { deleteProperty } from '@/features/properties/actions/property-actions';
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useState } from 'react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -12,18 +9,14 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { Loader, MoreHorizontal, Pen, Trash, UserCog } from 'lucide-react';
+import { LogOut, MoreHorizontal, Pen, Star } from 'lucide-react';
 import Link from 'next/link';
-import {
-    Dialog,
-    DialogClose,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
-import AgentInviteModal from '@/features/invities/components/agent-invite-modal';
+
+import FeaturedListingModal from './featured-listing-modal';
+import { featuredListingType } from '@/db/schemas/featured-listing-db-schema';
+import RemoveFeaturedListingModal from './remove-featured-listing-modal';
+import DeleteListingModal from './exit-property-modal';
+import ExitPropertyModal from './exit-property-modal';
 
 interface ListingActionSellProps {
     id: string;
@@ -31,30 +24,24 @@ interface ListingActionSellProps {
         | 'basic_c'
         | 'pricing_c'
         | 'schedule_c'
+        | 'media_c'
         | 'review_publish_c'
         | undefined;
+    featured: featuredListingType | null;
+    propertyId: string;
 }
 
-const ListingActionCell = ({ id, stepId }: ListingActionSellProps) => {
-    const router = useRouter();
-    const [open, setOpen] = useState(false);
-    const [openInviteModal, setOpenInviteModal] = useState(false);
-    const [isPending, startTransition] = useTransition();
+const ListingActionCell = ({
+    id,
+    stepId,
+    featured,
+    propertyId,
+}: ListingActionSellProps) => {
+    const [openFeaturedListing, setOpenFeaturedListing] = useState(false);
+    const [openRemoveFeaturedListing, setOpenRemoveFeaturedListing] =
+        useState(false);
+    const [exitProperty, setExitProperty] = useState(false);
 
-    const handleDelete = () => {
-        startTransition(async () => {
-            try {
-                await deleteProperty(id);
-                setOpen(false);
-                router.refresh();
-            } catch {
-                toast.add({
-                    type: 'error',
-                    description: 'Failed to delete property',
-                });
-            }
-        });
-    };
     return (
         <>
             <DropdownMenu>
@@ -75,47 +62,57 @@ const ListingActionCell = ({ id, stepId }: ListingActionSellProps) => {
                         >
                             <Pen /> Edit
                         </DropdownMenuItem>
-                        {/* <DropdownMenuItem
+
+                        {featured ? (
+                            <DropdownMenuItem
+                                className="text-destructive"
+                                onClick={() =>
+                                    setOpenRemoveFeaturedListing(true)
+                                }
+                            >
+                                <Star className="fill-current" /> Remove
+                                Featured
+                            </DropdownMenuItem>
+                        ) : (
+                            <DropdownMenuItem
+                                onClick={() => setOpenFeaturedListing(true)}
+                            >
+                                <Star /> Featured listing
+                            </DropdownMenuItem>
+                        )}
+                        <DropdownMenuItem
                             className="text-destructive"
-                            onClick={() => setOpen(true)}
+                            onClick={() => setExitProperty(true)}
                         >
-                            <Trash /> Delete
-                        </DropdownMenuItem> */}
+                            <LogOut /> Exit Property
+                        </DropdownMenuItem>
                     </DropdownMenuGroup>
                 </DropdownMenuContent>
             </DropdownMenu>
-            {/* <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>Delete this property?</DialogTitle>
-                        <DialogDescription>
-                            This action cannot be undone. The property will be
-                            permanently removed.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <DialogFooter>
-                        <DialogClose
-                            render={<Button variant="secondary" />}
-                            disabled={isPending}
-                        >
-                            Close
-                        </DialogClose>
-                        <Button
-                            variant="destructive"
-                            disabled={isPending}
-                            onClick={handleDelete}
-                        >
-                            {isPending && <Loader className="animate-spin" />}
-                            {isPending ? 'Deleting...' : 'Delete'}
-                        </Button>
-                    </DialogFooter>
-                </DialogContent>
-            </Dialog> */}
-            {/* <AgentInviteModal
-                propertyId={id}
-                onOpenChange={setOpenInviteModal}
-                open={openInviteModal}
-            /> */}
+
+            {openFeaturedListing && (
+                <FeaturedListingModal
+                    open={openFeaturedListing}
+                    onOpenChange={setOpenFeaturedListing}
+                    listingId={id}
+                />
+            )}
+            {openRemoveFeaturedListing && (
+                <RemoveFeaturedListingModal
+                    open={openRemoveFeaturedListing}
+                    onOpenChange={setOpenRemoveFeaturedListing}
+                    listingId={id}
+                    id={featured?.id as string}
+                />
+            )}
+            {exitProperty && (
+                <ExitPropertyModal
+                    open={exitProperty}
+                    onOpenChange={setExitProperty}
+                    listingId={id}
+                    propertyId={propertyId}
+                />
+            )}
         </>
     );
 };

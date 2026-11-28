@@ -238,6 +238,11 @@ export const relations = defineRelations(schemas, (r) => ({
             from: r.listing.id,
             to: r.media.listingId,
         }),
+
+        featuredListing: r.one.featuredListing({
+            from: r.listing.id,
+            to: r.featuredListing.listingId,
+        }),
     },
 
     listingStepProgress: {
@@ -259,6 +264,13 @@ export const relations = defineRelations(schemas, (r) => ({
         uploader: r.one.agent({
             from: r.media.uploadedBy,
             to: r.agent.id,
+        }),
+    },
+
+    featuredListing: {
+        listing: r.one.listing({
+            from: r.featuredListing.listingId,
+            to: r.listing.id,
         }),
     },
 }));

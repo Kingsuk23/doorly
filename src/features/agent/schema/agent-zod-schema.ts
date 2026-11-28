@@ -24,8 +24,19 @@ export const agentInfoUpdateFormSchema = z.object({
         .optional(),
 });
 
+export const featuredListingSchema = z
+    .object({
+        start_date: z.coerce.date(),
+        end_date: z.coerce.date(),
+    })
+    .refine((d) => !d.start_date || !d.end_date || d.end_date > d.start_date, {
+        message: 'End date must be after the start date',
+        path: ['end_date'],
+    });
+
 export type agentApplyFormInput = z.infer<typeof agentApplyFormSchema>;
 
 export type agentInfoUpdateFormInput = z.infer<
     typeof agentInfoUpdateFormSchema
 >;
+export type featuredListingInput = z.infer<typeof featuredListingSchema>;

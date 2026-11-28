@@ -14,6 +14,7 @@ import { verification } from './verification-db-schema';
 import { listing } from './listing-db-schema';
 import { listingStepProgress } from './listing-step-progress-db-schema';
 import { media } from './media-db-schema';
+import { featuredListing } from './featured-listing-db-schema';
 
 export const schemas = {
     user,
@@ -35,4 +36,5 @@ export const schemas = {
     listing,
     listingStepProgress,
     media,
+    featuredListing,
 };

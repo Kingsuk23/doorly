@@ -36,7 +36,9 @@ export const media = pgTable(
         propertyId: uuid('property_id')
             .references(() => property.id, { onDelete: 'cascade' })
             .notNull(),
-        listingId: uuid('listing_id').references(() => listing.id),
+        listingId: uuid('listing_id').references(() => listing.id, {
+            onDelete: 'cascade',
+        }),
         mediaType: mediaTypeEnum('media_type').notNull(),
         url: text('url').notNull(),
         thumbnailUrl: text('thumbnail_url').notNull(),

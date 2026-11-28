@@ -20,6 +20,7 @@ export default defineConfig({
         './src/db/schemas/listing-db-schema.ts',
         './src/db/schemas/listing-step-progress-db-schema.ts',
         './src/db/schemas/media-db-schema.ts',
+        './src/db/schemas/featured-listing-db-schema.ts',
     ],
     dialect: 'postgresql',
     dbCredentials: {

@@ -126,6 +126,8 @@ export const listingColumns = helper.columns([
                 <ListingActionCell
                     id={row.original.id}
                     stepId={row.original.listingStepProgress?.stepId}
+                    featured={row.original.featuredListing}
+                    propertyId={row.original.propertyId}
                 />
             );
         },
