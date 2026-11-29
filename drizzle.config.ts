@@ -21,6 +21,9 @@ export default defineConfig({
         './src/db/schemas/listing-step-progress-db-schema.ts',
         './src/db/schemas/media-db-schema.ts',
         './src/db/schemas/featured-listing-db-schema.ts',
+        './src/db/schemas/feature-category-db-schema.ts',
+        './src/db/schemas/feature-db-schema.ts',
+        './src/db/schemas/property-features-db-schema.ts',
     ],
     dialect: 'postgresql',
     dbCredentials: {

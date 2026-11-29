@@ -79,6 +79,11 @@ export const relations = defineRelations(schemas, (r) => ({
             from: r.property.id,
             to: r.media.propertyId,
         }),
+
+        propertyFeatures: r.many.propertyFeature({
+            from: r.property.id,
+            to: r.propertyFeature.propertyId,
+        }),
     },
 
     propertyType: {
@@ -271,6 +276,35 @@ export const relations = defineRelations(schemas, (r) => ({
         listing: r.one.listing({
             from: r.featuredListing.listingId,
             to: r.listing.id,
+        }),
+    },
+
+    featureCategory: {
+        features: r.many.feature({
+            from: r.featureCategory.id,
+            to: r.feature.categoryId,
+        }),
+    },
+
+    feature: {
+        category: r.one.featureCategory({
+            from: r.feature.categoryId,
+            to: r.featureCategory.id,
+        }),
+        propertyFeatures: r.many.propertyFeature({
+            from: r.feature.id,
+            to: r.propertyFeature.featureId,
+        }),
+    },
+
+    propertyFeature: {
+        property: r.one.property({
+            from: r.propertyFeature.propertyId,
+            to: r.property.id,
+        }),
+        feature: r.one.feature({
+            from: r.propertyFeature.featureId,
+            to: r.feature.id,
         }),
     },
 }));
