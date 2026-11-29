@@ -12,7 +12,7 @@ const ListingPageContent = async ({
     return (
         <div className="mx-auto max-w-5xl px-2 py-8 md:px-4">
             <div className="bg-card overflow-hidden rounded-xl border shadow-sm">
-                <ListingWizardHeader id={id} />
+                <ListingWizardHeader />
 
                 <ListingWizard listingId={id} />
             </div>
