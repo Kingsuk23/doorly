@@ -39,7 +39,7 @@ const HeroSearchBar = () => {
         control,
         formState: { isSubmitting },
     } = useForm<HeroSearchValues>({
-        defaultValues: { property_type: 'all', budget: 'all', location: '' },
+        defaultValues: { property_type: '', budget: 'all', location: '' },
     });
 
     const onSubmit: SubmitHandler<HeroSearchValues> = async ({

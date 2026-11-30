@@ -53,7 +53,7 @@ const NotFound = () => {
             </div>
 
             <footer className="relative z-10 mt-12 text-center text-sm text-slate-500">
-                &copy; YourApp. All rights reserved.
+                &copy; Doorly. All rights reserved.
             </footer>
         </main>
     );

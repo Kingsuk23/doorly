@@ -24,6 +24,7 @@ export default defineConfig({
         './src/db/schemas/feature-category-db-schema.ts',
         './src/db/schemas/feature-db-schema.ts',
         './src/db/schemas/property-features-db-schema.ts',
+        './src/db/schemas/favorite-db-schema.ts',
     ],
     dialect: 'postgresql',
     dbCredentials: {

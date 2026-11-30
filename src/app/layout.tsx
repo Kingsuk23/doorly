@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist } from 'next/font/google';
+import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
 import '../styles/globals.css';
 import { Toaster } from '@/components/ui/toast';
@@ -55,7 +56,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <html lang="en" className={`${geistSans.variable} antialiased`}>
             <body className="min-h-screen overflow-x-hidden text-base">
                 <ReactQueryProvider>
-                    <RealtimeProvider>{children}</RealtimeProvider>
+                    <RealtimeProvider>
+                        <NuqsAdapter>{children}</NuqsAdapter>
+                    </RealtimeProvider>
                 </ReactQueryProvider>
                 <Toaster />
             </body>

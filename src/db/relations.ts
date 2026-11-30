@@ -30,6 +30,11 @@ export const relations = defineRelations(schemas, (r) => ({
             to: r.propertyAgentInvite.agentUserId,
             alias: 'invite_agent',
         }),
+
+        favorite: r.one.favorite({
+            from: r.user.id,
+            to: r.favorite.userId,
+        }),
     },
     session: {
         user: r.one.user({
@@ -83,6 +88,11 @@ export const relations = defineRelations(schemas, (r) => ({
         propertyFeatures: r.many.propertyFeature({
             from: r.property.id,
             to: r.propertyFeature.propertyId,
+        }),
+
+        favorite: r.one.favorite({
+            from: r.property.id,
+            to: r.favorite.propertyId,
         }),
     },
 
@@ -305,6 +315,17 @@ export const relations = defineRelations(schemas, (r) => ({
         feature: r.one.feature({
             from: r.propertyFeature.featureId,
             to: r.feature.id,
+        }),
+    },
+
+    favorite: {
+        property: r.one.property({
+            from: r.favorite.propertyId,
+            to: r.property.id,
+        }),
+        user: r.one.user({
+            from: r.favorite.userId,
+            to: r.user.id,
         }),
     },
 }));

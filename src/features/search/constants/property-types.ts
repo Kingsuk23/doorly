@@ -4,16 +4,20 @@ interface OptionType {
 }
 
 const PROPERTY_TYPES = [
-    { label: 'House', value: 'house' },
-    { label: 'Condo', value: 'condo' },
-    { label: 'Townhouse', value: 'townhouse' },
-    { label: 'Apartment', value: 'apartment' },
-    { label: 'Multi-family', value: 'multi-family' },
+    { label: 'Studio', value: 'studio' },
     { label: 'Land', value: 'land' },
     { label: 'Commercial', value: 'commercial' },
+    { label: 'Town house', value: 'townhouse' },
+    { label: 'Condo', value: 'condo' },
+    { label: 'Duplex', value: 'duplex' },
+    { label: 'House', value: 'house' },
+    { label: 'Villa', value: 'villa' },
+    { label: 'Apartment', value: 'apartment' },
+    { label: 'Single-family', value: 'single-family' },
+    { label: 'Multi-family', value: 'Multi-family' },
 ] as const satisfies readonly OptionType[];
 
 export const PROPERTY_TYPE_FILTER_OPTIONS = [
-    { label: 'All', value: 'all' },
+    { label: 'All properties', value: '' },
     ...PROPERTY_TYPES,
 ] as const;

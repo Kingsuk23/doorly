@@ -49,6 +49,7 @@ const Pagination = ({
                     <Button
                         size="icon-lg"
                         key={page}
+                        disabled={page === currentPage}
                         onClick={() => setPage(page)}
                     >
                         {page}

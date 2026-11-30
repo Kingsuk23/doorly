@@ -18,6 +18,7 @@ import { featuredListing } from './featured-listing-db-schema';
 import { featureCategory } from './feature-category-db-schema';
 import { feature } from './feature-db-schema';
 import { propertyFeature } from './property-features-db-schema';
+import { favorite } from './favorite-db-schema';
 
 export const schemas = {
     user,
@@ -43,4 +44,5 @@ export const schemas = {
     featureCategory,
     feature,
     propertyFeature,
+    favorite,
 };
