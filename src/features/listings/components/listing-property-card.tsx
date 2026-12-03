@@ -86,7 +86,7 @@ const ListingPropertyCard = ({
             onFocus={() => onHover?.(id)}
             onBlur={() => onHover?.(null)}
         >
-            <Link href={`/listing/${id}`}>
+            <Link href={`/listings/${propertyId}`}>
                 <CardHeader className="relative aspect-video w-full overflow-hidden rounded-lg">
                     <Image
                         src={imageUrl ?? ''}
@@ -124,7 +124,11 @@ const ListingPropertyCard = ({
                 type="button"
             >
                 <Heart
-                    className={optimisticLike ? 'fill-red-500' : 'fill-none'}
+                    className={
+                        optimisticLike
+                            ? 'fill-red-500 stroke-red-500'
+                            : 'fill-none'
+                    }
                 />
             </Button>
         </Card>

@@ -13,7 +13,7 @@ import { propertyMember } from '@/db/schemas/property-member-db-schema';
 import { handleError } from '@/lib/api/response';
 import { AppError, ok } from '@/lib/api/result';
 import { auth } from '@/lib/auth/auth';
-import { and, count, eq, inArray, ne } from 'drizzle-orm';
+import { and, count, eq, inArray, ne, sql } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import {
     descriptionInput,
@@ -32,6 +32,7 @@ import { propertyType } from '@/db/schemas/property-type-db-schema';
 import { requireSession } from '@/lib/auth/require-session';
 import { propertyStepProgress } from '@/db/schemas/property-step-progress-db-schema';
 import { user } from '@/db/schemas/user-db-schema';
+import { media } from '@/db/schemas/media-db-schema';
 
 export const createPropertyDraft = async () => {
     try {
@@ -684,6 +685,32 @@ export const getPropertiesByUser = async () => {
         }));
 
         return ok(result);
+    } catch (error) {
+        return handleError(error);
+    }
+};
+
+export const getPropertyId = async (id: string) => {
+    try {
+        if (!id) throw new AppError('BAD_REQUEST', 'Id not found');
+
+        const session = await auth.api.getSession({
+            headers: await headers(),
+        });
+
+        const userId = session?.user.id;
+
+        const foundProperty = await db.query.property.findFirst({
+            where: { id },
+            with: {
+                media: true,
+                ...(userId && {
+                    favorite: { where: { userId } },
+                }),
+            },
+        });
+
+        return ok(foundProperty);
     } catch (error) {
         return handleError(error);
     }

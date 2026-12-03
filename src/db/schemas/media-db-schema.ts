@@ -85,3 +85,5 @@ export const media = pgTable(
         ),
     ],
 );
+
+export type mediaTableType = typeof media.$inferSelect;
