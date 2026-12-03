@@ -35,6 +35,11 @@ export const relations = defineRelations(schemas, (r) => ({
             from: r.user.id,
             to: r.favorite.userId,
         }),
+
+        saveSearch: r.many.saveSearch({
+            from: r.user.id,
+            to: r.saveSearch.userId,
+        }),
     },
     session: {
         user: r.one.user({
@@ -325,6 +330,13 @@ export const relations = defineRelations(schemas, (r) => ({
         }),
         user: r.one.user({
             from: r.favorite.userId,
+            to: r.user.id,
+        }),
+    },
+
+    saveSearch: {
+        user: r.one.user({
+            from: r.saveSearch.userId,
             to: r.user.id,
         }),
     },

@@ -51,7 +51,7 @@ const HeroSearchBar = () => {
 
         const url = serialize(`/location/${location}`, {
             min_price: min,
-            mix_price: max,
+            max_price: max,
             property_type,
         });
 

@@ -59,6 +59,54 @@ export const mediaFormSchema = z.object({
     items: z.array(mediaItemSchema).min(1, 'Add at least one file'),
 });
 
+export const listingFilterParamsSchemas = z.object({
+    page: z.number().default(1),
+    sort: z
+        .enum([
+            'newest',
+            'oldest',
+            'price_asc',
+            'price_desc',
+            'bedrooms_desc',
+            'area_desc',
+        ])
+        .default('newest'),
+    property_type: z
+        .enum([
+            'studio',
+            'land',
+            'commercial',
+            'townhouse',
+            'condo',
+            'duplex',
+            'house',
+            'villa',
+            'apartment',
+            'single-family',
+            'Multi-family',
+            '',
+        ])
+        .optional(),
+
+    min_price: z.number(),
+    max_price: z.number(),
+    bedrooms: z.number(),
+    bathrooms: z.number(),
+    listing_type: z.enum(['sale', 'rent']),
+    min_living_area: z.number().nullable(),
+    max_living_area: z.number().nullable(),
+    min_lot_size: z.number().nullable(),
+    max_lot_size: z.number().nullable(),
+    min_home_age: z.number().nullable(),
+    max_home_age: z.number().nullable(),
+    garage: z.number(),
+    stories: z.number(),
+    interiors: z.array(z.string()),
+    exteriors: z.array(z.string()),
+    views: z.array(z.string()),
+    day_on_platform: z.number().nullable(),
+});
+
 export const listingFormSchema = z.object({
     ...basicsSchema.shape,
     ...pricingSchema.shape,
@@ -76,3 +124,6 @@ export type scheduleInput = z.infer<typeof scheduleSchema>;
 export type publishInput = z.infer<typeof publishSchema>;
 export type mediaFormInput = z.infer<typeof mediaFormSchema>;
 export type partialMediaFormInput = z.infer<typeof partialListingMediaSchema>;
+export type listingFilterParamsInputs = z.infer<
+    typeof listingFilterParamsSchemas
+>;

@@ -3,7 +3,7 @@
 import { useFilter } from '@/features/search/hooks/use-filter';
 import { useSlider } from '@/hooks/use-slider';
 import { cn } from 'cn';
-import { useState } from 'react';
+import { useMemo } from 'react';
 
 const propertyTypes: {
     label: string;
@@ -36,10 +36,15 @@ const propertyTypes: {
 ];
 
 const PropertyTypeFilters = () => {
-    const [currentTabIndex, setCurrenTabIndex] = useState(0);
-    const { buttonRefs, indicator, tabRef } = useSlider(currentTabIndex);
-
     const { filter, setFilter } = useFilter();
+    const currentTabIndex = useMemo(
+        () =>
+            propertyTypes.findIndex(
+                (item) => item.value === filter.property_type,
+            ),
+        [filter.property_type],
+    );
+    const { buttonRefs, indicator, tabRef } = useSlider(currentTabIndex);
 
     const handleOnClick = (
         type:
@@ -55,10 +60,8 @@ const PropertyTypeFilters = () => {
             | 'apartment'
             | 'single-family'
             | 'Multi-family',
-        index: number,
     ) => {
-        setCurrenTabIndex(index);
-        setFilter({ property_type: type });
+        setFilter({ property_type: type, page: 1 });
     };
 
     return (
@@ -75,7 +78,7 @@ const PropertyTypeFilters = () => {
                         ref={(el) => {
                             buttonRefs.current[index] = el;
                         }}
-                        onClick={() => handleOnClick(type.value, index)}
+                        onClick={() => handleOnClick(type.value)}
                         className={cn(
                             'relative z-10 cursor-pointer whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
                             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',

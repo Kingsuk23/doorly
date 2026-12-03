@@ -13,17 +13,17 @@ import { useCallback, useOptimistic, useTransition } from 'react';
 import { LikeProperty, RemoveLikeProperty } from '../actions/favorites-actions';
 
 interface cardData {
-    id: string;
+    id: string | null;
     city: string | null;
     price: string | null;
     title: string | null;
     address: string | null;
     imageUrl: string | null;
     bedrooms: number | null;
-    bathrooms: number | null;
+    bathrooms: string | null;
     areaSize: string | null;
     likedId: string | null;
-    propertyId: string;
+    propertyId: string | null;
     onHover?: (id: string | null) => void;
 }
 

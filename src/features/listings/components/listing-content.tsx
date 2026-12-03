@@ -8,6 +8,8 @@ import { Filter, Save } from 'lucide-react';
 import PropertyTypeFilters from './property-type-filter';
 import SortDropdown from './sort-dropdown';
 import ListingView from './listing-view';
+import SearchToolbar from './search-toolbar';
+import ListingEmptyState from './listing-empty-state';
 
 interface ListingsContentProps {
     searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -20,10 +22,11 @@ const ListingsContent = async ({
     params,
     searchParams,
 }: ListingsContentProps) => {
-    const { page, sort } = await loadSearchParams(searchParams);
+    const queryParams = await loadSearchParams(searchParams);
 
-    const result = await getListing(page, sort);
     const { query } = await params;
+
+    const result = await getListing(queryParams, query);
 
     if (!result.success) {
         toast.add({
@@ -32,25 +35,17 @@ const ListingsContent = async ({
         });
         return;
     }
+
     const listings = result.data.items ?? [];
+
     return (
         <div className="mt-6">
             <div className="flex flex-col gap-6">
                 <div className="flex gap-3 items-center justify-between">
                     <h1 className="text-xl font-semibold max-md:hidden">
-                        Home for sale near {query}
+                        Home for {queryParams.listing_type} near {query}
                     </h1>
-                    <div className="flex w-full items-center gap-2 md:w-auto">
-                        <LocationSearch />
-
-                        <Button variant="outline" className="h-10">
-                            <Filter /> Filters
-                        </Button>
-
-                        <Button className="h-10 hidden md:flex">
-                            <Save /> Save Search
-                        </Button>
-                    </div>
+                    <SearchToolbar />
                 </div>
 
                 <PropertyTypeFilters />
@@ -65,14 +60,18 @@ const ListingsContent = async ({
                 </div>
 
                 <h1 className="text-xl font-semibold md:hidden">
-                    Home for sale near {query}
+                    Home for {queryParams.listing_type} near {query}
                 </h1>
             </div>
 
-            <ListingsCards
-                properties={listings}
-                totalCount={result.data.total}
-            />
+            {listings.length === 0 ? (
+                <ListingEmptyState />
+            ) : (
+                <ListingsCards
+                    properties={listings}
+                    totalCount={result.data.total}
+                />
+            )}
         </div>
     );
 };

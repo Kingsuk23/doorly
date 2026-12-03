@@ -1,6 +1,9 @@
 import { searchParams } from '@/features/search/search-params';
+import { useSearchParams } from 'next/navigation';
 import { useQueryStates } from 'nuqs';
 import { useCallback } from 'react';
+
+const NON_FILTER_KEYS = ['page', 'sort'];
 
 export const useFilter = () => {
     const [filter, setFilter] = useQueryStates(searchParams, {
@@ -9,11 +12,16 @@ export const useFilter = () => {
         shallow: false,
         limitUrlUpdates: {
             method: 'throttle',
-            timeMs: 1000,
+            timeMs: 300,
         },
     });
 
-    const clearFilter = useCallback(() => setFilter(null), [setFilter]);
+    const urlParams = useSearchParams();
 
-    return { filter, setFilter, clearFilter };
+    const clearFilter = useCallback(() => setFilter(null), [setFilter]);
+    const hasFilters = Object.keys(searchParams).some(
+        (key) => !NON_FILTER_KEYS.includes(key) && urlParams.has(key),
+    );
+
+    return { filter, setFilter, clearFilter, hasFilters };
 };

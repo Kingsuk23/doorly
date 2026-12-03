@@ -116,7 +116,17 @@ const ListingsCards = ({ properties, totalCount }: ListingsCardsProps) => {
                         {properties.map((item) => (
                             <ListingPropertyCard
                                 key={item.id}
-                                {...item}
+                                address={item.address}
+                                areaSize={item.areaSize}
+                                bathrooms={item.bathrooms}
+                                bedrooms={item.bedrooms}
+                                city={item.city}
+                                id={item.id}
+                                imageUrl={item.imageUrl}
+                                likedId={item.likedId}
+                                price={item.price}
+                                propertyId={item.propertyId}
+                                title={item.title}
                                 onHover={setCurrentHoverCard}
                             />
                         ))}
@@ -176,10 +186,8 @@ const ListingsCards = ({ properties, totalCount }: ListingsCardsProps) => {
                                     >
                                         <MapPin
                                             className={cn(
-                                                'size-8 transition-transform duration-150',
-                                                active
-                                                    ? 'scale-125 fill-red-500 text-red-600'
-                                                    : 'fill-primary/20 text-primary',
+                                                'size-6 transition-transform duration-150',
+                                                active && 'scale-125',
                                             )}
                                         />
                                     </button>

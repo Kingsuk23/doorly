@@ -1,16 +1,16 @@
 export type cardData = {
-    id: string;
-    createdAt: Date;
-    city: string | null;
+    id: string | null;
+    createdAt: Date | null;
     price: string | null;
     title: string | null;
-    address: string | null;
     imageUrl: string | null;
     bedrooms: number | null;
-    bathrooms: number | null;
+    bathrooms: string | null;
     areaSize: string | null;
+    address: string | null;
+    city: string | null;
     likedId: string | null;
-    propertyId: string;
+    propertyId: string | null;
     lat: number | null;
     lng: number | null;
 };

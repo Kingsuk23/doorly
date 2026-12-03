@@ -8,7 +8,7 @@ import { requireSession } from '@/lib/auth/require-session';
 import { and, eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 
-export const LikeProperty = async (propertyId: string) => {
+export const LikeProperty = async (propertyId: string | null) => {
     try {
         if (!propertyId)
             throw new AppError('BAD_REQUEST', 'Property id is not found');
@@ -34,7 +34,7 @@ export const LikeProperty = async (propertyId: string) => {
     }
 };
 
-export const RemoveLikeProperty = async (propertyId: string) => {
+export const RemoveLikeProperty = async (propertyId: string | null) => {
     try {
         if (!propertyId)
             throw new AppError('BAD_REQUEST', 'Property id is not found');

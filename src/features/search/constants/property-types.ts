@@ -1,6 +1,6 @@
 interface OptionType {
     label: string;
-    value: string | number;
+    value: string;
 }
 
 const PROPERTY_TYPES = [
