@@ -263,6 +263,11 @@ export const relations = defineRelations(schemas, (r) => ({
             from: r.listing.id,
             to: r.featuredListing.listingId,
         }),
+
+        openHouse: r.many.openHouse({
+            from: r.listing.id,
+            to: r.openHouse.listingId,
+        }),
     },
 
     listingStepProgress: {
@@ -338,6 +343,13 @@ export const relations = defineRelations(schemas, (r) => ({
         user: r.one.user({
             from: r.saveSearch.userId,
             to: r.user.id,
+        }),
+    },
+
+    openHouse: {
+        listing: r.one.listing({
+            from: r.openHouse.listingId,
+            to: r.listing.id,
         }),
     },
 }));

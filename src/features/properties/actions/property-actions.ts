@@ -704,9 +704,24 @@ export const getPropertyId = async (id: string) => {
             where: { id },
             with: {
                 media: true,
+                listing: { with: { openHouse: true } },
+                address: {
+                    with: {
+                        city: { with: { state: true } },
+                        postalCode: true,
+                    },
+                },
+                propertyType: true,
                 ...(userId && {
                     favorite: { where: { userId } },
                 }),
+                propertyMember: {
+                    where: { role: 'agent' },
+                    limit: 1,
+                    with: {
+                        user: { with: { agent: { with: { broker: true } } } },
+                    },
+                },
             },
         });
 
