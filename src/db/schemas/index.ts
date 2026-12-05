@@ -21,6 +21,8 @@ import { propertyFeature } from './property-features-db-schema';
 import { favorite } from './favorite-db-schema';
 import { saveSearch } from './save-search-db-schema';
 import { openHouse } from './open-house-db-schema';
+import { saleHistory } from './sale-history-db-schema';
+import { taxHistory } from './tax-history-db-schema';
 
 export const schemas = {
     user,
@@ -49,4 +51,6 @@ export const schemas = {
     favorite,
     saveSearch,
     openHouse,
+    saleHistory,
+    taxHistory,
 };

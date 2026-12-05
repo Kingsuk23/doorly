@@ -68,7 +68,7 @@ const ListingSummery = ({
                         {street_address}, {city}, {pin_code}
                     </p>
                 </div>
-                <div className="w-30 h-30 rounded-md overflow-hidden">
+                <div className="w-30 h-30 max-md:hidden rounded-md overflow-hidden">
                     <Map
                         initialViewState={{
                             longitude: lon as number,

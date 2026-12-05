@@ -13,7 +13,7 @@ import { propertyMember } from '@/db/schemas/property-member-db-schema';
 import { handleError } from '@/lib/api/response';
 import { AppError, ok } from '@/lib/api/result';
 import { auth } from '@/lib/auth/auth';
-import { and, count, eq, inArray, ne, sql } from 'drizzle-orm';
+import { and, asc, count, eq, inArray, lte, ne, sql } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import {
     descriptionInput,
@@ -33,6 +33,7 @@ import { requireSession } from '@/lib/auth/require-session';
 import { propertyStepProgress } from '@/db/schemas/property-step-progress-db-schema';
 import { user } from '@/db/schemas/user-db-schema';
 import { media } from '@/db/schemas/media-db-schema';
+import { listing } from '@/db/schemas/listing-db-schema';
 
 export const createPropertyDraft = async () => {
     try {
@@ -711,10 +712,6 @@ export const getPropertyId = async (id: string) => {
                         postalCode: true,
                     },
                 },
-                propertyType: true,
-                ...(userId && {
-                    favorite: { where: { userId } },
-                }),
                 propertyMember: {
                     where: { role: 'agent' },
                     limit: 1,
@@ -722,10 +719,75 @@ export const getPropertyId = async (id: string) => {
                         user: { with: { agent: { with: { broker: true } } } },
                     },
                 },
+                saleHistory: true,
+                taxHistory: true,
+                propertyFeatures: {
+                    with: { feature: { with: { category: true } } },
+                },
+                propertyType: true,
+                ...(userId && {
+                    favorite: { where: { userId } },
+                }),
             },
         });
 
         return ok(foundProperty);
+    } catch (error) {
+        return handleError(error);
+    }
+};
+
+export const recommendedProperty = async (
+    lat: number | null | undefined,
+    lng: number | null | undefined,
+    currentListingId: string,
+) => {
+    try {
+        if (!lat || !lng) throw new AppError('BAD_REQUEST', 'Invalid params');
+
+        const distanceKm = sql<number>`
+  6371 * acos(
+    least(1, greatest(-1,
+      cos(radians(${lat})) * cos(radians(${address.latitude}))
+      * cos(radians(${address.longitude}) - radians(${lng}))
+      + sin(radians(${lat})) * sin(radians(${address.latitude}))
+    ))
+  )
+`;
+
+        const recommended = await db
+            .select({
+                id: listing.id,
+                title: listing.title,
+                price: listing.price,
+                imageUrl: media.url,
+                beds: property.bedrooms,
+                beths: property.bathrooms,
+                area_size: property.livingAreaSqft,
+                street_address: address.streetLine1,
+            })
+            .from(listing)
+            .innerJoin(property, eq(property.id, listing.propertyId))
+            .innerJoin(address, eq(address.id, property.addressId))
+            .leftJoin(
+                media,
+                and(
+                    eq(media.propertyId, property.id),
+                    eq(media.listingId, listing.id),
+                    eq(media.isPrimary, true),
+                ),
+            )
+            .where(
+                and(
+                    eq(listing.status, 'active'),
+                    ne(listing.id, currentListingId),
+                    lte(distanceKm, 5),
+                ),
+            )
+            .orderBy(asc(listing.price))
+            .limit(20);
+
+        return ok(recommended);
     } catch (error) {
         return handleError(error);
     }

@@ -27,6 +27,8 @@ export default defineConfig({
         './src/db/schemas/favorite-db-schema.ts',
         './src/db/schemas/save-search-db-schema.ts',
         './src/db/schemas/open-house-db-schema.ts',
+        './src/db/schemas/sale-history-db-schema.ts',
+        './src/db/schemas/tax-history-db-schema.ts',
     ],
     dialect: 'postgresql',
     dbCredentials: {

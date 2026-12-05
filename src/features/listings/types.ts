@@ -14,3 +14,20 @@ export type cardData = {
     lat: number | null;
     lng: number | null;
 };
+
+export type historicalWeather = {
+    month: number;
+    temp: number;
+    precip: number;
+    snow: number;
+    uv: number;
+    humidity: number;
+};
+
+export type SchoolsType = {
+    name: string;
+    distanceM: number;
+    operator: string | null;
+    grades: string | null;
+    isced: number | null;
+};

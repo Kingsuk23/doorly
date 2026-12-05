@@ -102,3 +102,18 @@ export interface GeoapifyFormattedAutocompleteJSON {
     resultType: GeoapifyResultType;
     county: string | undefined;
 }
+export type TravelResult = {
+    distanceM: number;
+    timeS: number;
+} | null;
+
+export type TravelMode = 'car' | 'train' | 'bike' | 'walk';
+
+export interface FetchRoutingTimeParams {
+    from_lat: number;
+    from_lng: number;
+    to_lat: number;
+    to_lng: number;
+    mode: TravelMode;
+    signal?: AbortSignal;
+}

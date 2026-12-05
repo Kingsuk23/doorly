@@ -1,6 +1,7 @@
 import { defineRelations } from 'drizzle-orm';
 
 import { schemas } from './schemas';
+import { taxHistory } from './schemas/tax-history-db-schema';
 
 export const relations = defineRelations(schemas, (r) => ({
     user: {
@@ -98,6 +99,16 @@ export const relations = defineRelations(schemas, (r) => ({
         favorite: r.one.favorite({
             from: r.property.id,
             to: r.favorite.propertyId,
+        }),
+
+        saleHistory: r.many.saleHistory({
+            from: r.property.id,
+            to: r.saleHistory.propertyId,
+        }),
+
+        taxHistory: r.many.taxHistory({
+            from: r.property.id,
+            to: r.taxHistory.propertyId,
         }),
     },
 
@@ -350,6 +361,19 @@ export const relations = defineRelations(schemas, (r) => ({
         listing: r.one.listing({
             from: r.openHouse.listingId,
             to: r.listing.id,
+        }),
+    },
+    saleHistory: {
+        property: r.one.property({
+            from: r.saleHistory.propertyId,
+            to: r.property.id,
+        }),
+    },
+
+    taxHistory: {
+        property: r.one.property({
+            from: r.taxHistory.propertyId,
+            to: r.property.id,
         }),
     },
 }));
