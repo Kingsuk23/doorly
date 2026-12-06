@@ -11,7 +11,9 @@ import {
 } from 'nuqs/server';
 import { SORT_OPTIONS } from '../listings/constants/sort';
 
-const PROPERTY_TYPE_VALUES = PROPERTY_TYPE_FILTER_OPTIONS.map((o) => o.value);
+export const PROPERTY_TYPE_VALUES = PROPERTY_TYPE_FILTER_OPTIONS.map(
+    (o) => o.value,
+);
 
 export const searchParams = {
     property_type: parseAsStringEnum(PROPERTY_TYPE_VALUES).withDefault(''),

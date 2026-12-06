@@ -30,7 +30,7 @@ export const SALE_PRICE_RANGES = [
 ] as const satisfies readonly PriceRange[];
 
 export const SALE_PRICE_FILTER_OPTIONS = [
-    { label: 'Any price', value: 'all' },
+    { label: 'Any price', value: '' },
     ...SALE_PRICE_RANGES,
 ] as const;
 

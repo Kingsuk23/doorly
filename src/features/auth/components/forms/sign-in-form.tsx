@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Eye, EyeClosed } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import { authClient } from '@/lib/auth/auth-client';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { AuthView } from '../../types';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { signinInput, signinSchema } from '../../schemas/auth-zod-schemas';
-import { useRouter } from 'next/navigation';
 
 interface LoginFormProps {
     setView: (view: AuthView) => void;

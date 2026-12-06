@@ -1,3 +1,17 @@
+export type propertyType =
+    | ''
+    | 'studio'
+    | 'land'
+    | 'commercial'
+    | 'townhouse'
+    | 'condo'
+    | 'duplex'
+    | 'house'
+    | 'villa'
+    | 'apartment'
+    | 'single-family'
+    | 'multi-family';
+
 interface OptionType {
     label: string;
     value: string;
@@ -14,7 +28,7 @@ const PROPERTY_TYPES = [
     { label: 'Villa', value: 'villa' },
     { label: 'Apartment', value: 'apartment' },
     { label: 'Single-family', value: 'single-family' },
-    { label: 'Multi-family', value: 'Multi-family' },
+    { label: 'Multi-family', value: 'multi-family' },
 ] as const satisfies readonly OptionType[];
 
 export const PROPERTY_TYPE_FILTER_OPTIONS = [
