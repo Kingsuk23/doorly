@@ -1,5 +1,6 @@
 import Footer from '@/components/layouts/footer';
 import Navbar from '@/components/layouts/navbar/navbar';
+import AuthModalHost from '@/features/auth/components/auth-modal-host';
 
 export default function MainLayout({
     children,
@@ -9,6 +10,7 @@ export default function MainLayout({
     return (
         <>
             <Navbar />
+            <AuthModalHost />
             {children}
             <Footer />
         </>

@@ -11,11 +11,7 @@ import MobileUserMenu from './mobile-user-menu';
 
 const MENU_ID = 'mobile-menu';
 
-interface MobileNavProps {
-    agentId: string | null;
-}
-
-const MobileMenu = ({ agentId }: MobileNavProps) => {
+const MobileNav = () => {
     const [open, setOpen] = useState<boolean>(false);
 
     return (
@@ -42,7 +38,7 @@ const MobileMenu = ({ agentId }: MobileNavProps) => {
                 )}
                 id={MENU_ID}
             >
-                <MobileUserMenu setOpen={setOpen} agentId={agentId} />
+                <MobileUserMenu setOpen={setOpen} />
                 <hr className="border-neutral-200" />
 
                 <ul className="flex flex-col mt-4">
@@ -66,4 +62,4 @@ const MobileMenu = ({ agentId }: MobileNavProps) => {
     );
 };
 
-export default MobileMenu;
+export default MobileNav;
