@@ -11,7 +11,7 @@ const CtaBanner = () => {
                 <Image
                     fill
                     src="/images/pexels-d-goug-211350543-40496792.jpg"
-                    alt=""
+                    alt="mange"
                     loading="lazy"
                     sizes="(min-width: 1280px) 1200px, 100vw"
                     className="-z-20 object-cover"

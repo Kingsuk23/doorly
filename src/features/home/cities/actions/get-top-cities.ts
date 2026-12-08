@@ -7,23 +7,13 @@ import { city } from '@/db/schemas/location-db-schema';
 import { media } from '@/db/schemas/media-db-schema';
 import { property } from '@/db/schemas/property-db-schema';
 import { handleError } from '@/lib/api/response';
-import { AppError, ok } from '@/lib/api/result';
+import { ok } from '@/lib/api/result';
 import { citiesCacheKey } from '@/lib/cache-keys';
-import { checkLimiter } from '@/lib/check-limiter.';
 import { redisCache } from '@/lib/redis-cache';
 import { and, desc, eq, isNull, sql } from 'drizzle-orm';
 
 export const getTopCities = async (limit = 8) => {
     try {
-        const { success, retryAfter } = await checkLimiter('topCities');
-
-        if (!success) {
-            throw new AppError(
-                'RATE_LIMITED',
-                `Too many attempts. Try again in ${retryAfter}s.`,
-            );
-        }
-
         const topCities = await redisCache(
             citiesCacheKey.topCities,
             2592000,

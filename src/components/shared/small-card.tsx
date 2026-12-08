@@ -28,7 +28,7 @@ const SmallCard = ({
                 <Image
                     src={thumbnail ?? ''}
                     alt={title ?? ''}
-                    sizes="200px"
+                    sizes="(min-width: 1360px) 547px, (min-width: 780px) calc(42.14vw - 20px), calc(93.7vw - 44px)"
                     fill
                     className="object-cover"
                 />
