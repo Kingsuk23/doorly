@@ -1,15 +1,43 @@
 import type { Metadata } from 'next';
-import { Geist } from 'next/font/google';
+import localFont from 'next/font/local';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
+import { Toaster } from 'react-hot-toast';
 
 import '../styles/globals.css';
-import { Toaster } from '@/components/ui/toast';
+import { Toaster as SonnerToast } from '@/components/ui/toast';
 import ReactQueryProvider from '@/providers/react-query-provider';
 import { RealtimeProvider } from '@/providers/realtime-provider';
 
-const geistSans = Geist({
+const geistSans = localFont({
+    src: [
+        {
+            path: '../../public/fonts/Geist-ExtraBold.woff2',
+            weight: '800',
+            style: 'normal',
+        },
+        {
+            path: '../../public/fonts/Geist-Bold.woff2',
+            weight: '700',
+            style: 'normal',
+        },
+        {
+            path: '../../public/fonts/Geist-SemiBold.woff2',
+            weight: '600',
+            style: 'normal',
+        },
+        {
+            path: '../../public/fonts/Geist-Medium.woff2',
+            weight: '500',
+            style: 'normal',
+        },
+        {
+            path: '../../public/fonts/Geist-Regular.woff2',
+            weight: '400',
+            style: 'normal',
+        },
+    ],
     variable: '--font-geist-sans',
-    subsets: ['latin'],
+    display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -61,6 +89,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
                     </RealtimeProvider>
                 </ReactQueryProvider>
                 <Toaster />
+                <SonnerToast />
             </body>
         </html>
     );

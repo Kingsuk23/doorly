@@ -1,12 +1,19 @@
 import Image from 'next/image';
-import { getTopCities } from '../cities/actions/get-top-cities';
-import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
 import { ChevronRight } from 'lucide-react';
+import Link from 'next/link';
+
+import { getTopCities } from '../actions/get-top-cities';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
 const BrowseByCity = async () => {
-    const cities = await getTopCities(8);
+    const result = await getTopCities();
+
+    if (!result.success) {
+        return null;
+    }
+
+    const cities = result.data;
 
     if (cities.length === 0) return null;
     return (
@@ -41,7 +48,7 @@ const BrowseByCity = async () => {
                 {cities.map((c) => (
                     <Link
                         key={c.id}
-                        href={`/search/${encodeURIComponent(c.name)}`}
+                        href={`listings/search/${encodeURIComponent(c.name)}`}
                         className="group relative aspect-4/5 overflow-hidden rounded-2xl bg-muted"
                     >
                         <Image

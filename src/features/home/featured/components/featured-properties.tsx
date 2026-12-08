@@ -1,31 +1,37 @@
 'use client';
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { useNav } from '../hooks/use-nav';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useGetFeaturedListing } from '../queries/featured-listings-queries';
+import toast from 'react-hot-toast';
 import { useEffect } from 'react';
-import { toast } from '@/components/ui/toast';
+import Link from 'next/link';
+
+import { Button } from '@/components/ui/button';
+import { useNav } from '../../../../hooks/use-nav';
+import { useGetFeaturedListing } from '../queries/featured-listings-queries';
 import FeaturedListingCardSkeleton from './skeleton/featured-listings-card-skeleton';
-import Image from 'next/image';
+import SmallCard from '@/components/shared/small-card';
 
 const FeaturedProperties = () => {
     const { handleNav, navRef, canScrollLeft, canScrollRight } = useNav();
 
-    const { data: result, isPending } = useGetFeaturedListing();
+    const { data: result, isPending, isError, error } = useGetFeaturedListing();
 
     const featuredListings = result?.success ? result.data : [];
 
     useEffect(() => {
         if (result && !result.success) {
-            toast.add({
-                type: 'error',
-                description: result.error.message,
+            toast.error(result.error.message, {
+                id: 'featured-listings-error',
+            });
+        } else if (isError) {
+            toast.error(error?.message ?? 'Something went wrong', {
+                id: 'featured-listings-error',
             });
         }
-    }, [result]);
+    }, [result, isError, error]);
+
+    if (isError || (result && !result.success)) return null;
+    if (featuredListings.length === 0) return null;
 
     return (
         <section className="px-4 md:px-9 mt-12">
@@ -79,39 +85,22 @@ const FeaturedProperties = () => {
                         <FeaturedListingCardSkeleton key={index} />
                     ))}
                 {featuredListings.map((featuredListing) => (
-                    <Card
-                        className="p-2 gap-2 shrink-0"
+                    <Link
                         key={featuredListing.id}
+                        href={`/listings/${featuredListing.id}`}
                     >
-                        <CardHeader className="relative aspect-video w-50 overflow-hidden rounded-lg">
-                            <Image
-                                src={featuredListing.thumbnail ?? ''}
-                                alt={featuredListing.title ?? ''}
-                                sizes="200px"
-                                fill
-                                className="object-cover"
-                            />
-                        </CardHeader>
-                        <CardContent className="p-0 space-y-1">
-                            <CardTitle className="font-semibold text-black truncate line-clamp-1 max-w-50">
-                                {featuredListing.title}
-                            </CardTitle>
-                            <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                                {featuredListing.street_address}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                                {featuredListing.areaSize} sq.ft ·{' '}
-                                {featuredListing.bedrooms}
-                                bed · {featuredListing.bathrooms} bath
-                            </p>
-
-                            <div className="flex items-center justify-between pt-1">
-                                <span className="font-semibold">
-                                    ${featuredListing?.price}
-                                </span>
-                            </div>
-                        </CardContent>
-                    </Card>
+                        <SmallCard
+                            areaSize={featuredListing.areaSize ?? ''}
+                            bathrooms={featuredListing.bathrooms ?? ''}
+                            bedrooms={featuredListing.bedrooms ?? 0}
+                            price={featuredListing.price ?? '0'}
+                            thumbnail={featuredListing.thumbnail ?? ''}
+                            title={featuredListing.title ?? ''}
+                            street_address={
+                                featuredListing.street_address ?? ''
+                            }
+                        />
+                    </Link>
                 ))}
             </div>
         </section>

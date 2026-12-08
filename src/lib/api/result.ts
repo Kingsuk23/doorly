@@ -4,6 +4,7 @@ export type ErrorCode =
     | 'UNAUTHORIZED'
     | 'FORBIDDEN'
     | 'NOT_FOUND'
+    | 'RATE_LIMITED'
     | 'UPSTREAM_ERROR'
     | 'INTERNAL_ERROR';
 

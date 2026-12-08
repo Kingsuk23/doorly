@@ -13,12 +13,17 @@ const nextConfig: NextConfig = {
         },
     },
     images: {
+        formats: ['image/avif', 'image/webp'],
+        qualities: [60, 75],
         remotePatterns: [
             { protocol: 'https', hostname: 'ik.imagekit.io' },
             { protocol: 'https', hostname: 'images.unsplash.com' },
             { protocol: 'https', hostname: 'plus.unsplash.com' },
             { protocol: 'https', hostname: 'images.pexels.com' },
         ],
+    },
+    experimental: {
+        inlineCss: true,
     },
 };
 

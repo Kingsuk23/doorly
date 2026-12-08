@@ -1,49 +1,8 @@
 import Link from 'next/link';
+
 import { Separator } from '@/components/ui/separator';
-import {
-    FacebookIcon,
-    InstagramIcon,
-    LinkedinIcon,
-    XIcon,
-} from './social-icons';
-import Logo from '../icons/brand/logo';
-
-const LINK_GROUPS = [
-    {
-        title: 'Explore',
-        links: [
-            { label: 'Buy a home', href: '/search/us?type=sale' },
-            { label: 'Rent a home', href: '/search/us?type=rent' },
-            { label: 'Featured properties', href: '/featured' },
-            { label: 'Browse cities', href: '/cities' },
-        ],
-    },
-    {
-        title: 'Owners & Agents',
-        links: [
-            { label: 'List your property', href: '/agent-profile' },
-            { label: 'Feature a listing', href: '/agent-profile' },
-            { label: 'Find an agent', href: '/agents' },
-            { label: 'Agent sign in', href: '/sign-in' },
-        ],
-    },
-    {
-        title: 'Company',
-        links: [
-            { label: 'About us', href: '/about' },
-            { label: 'Contact', href: '/contact' },
-            { label: 'Help center', href: '/help' },
-            { label: 'Careers', href: '/careers' },
-        ],
-    },
-];
-
-const SOCIALS = [
-    { label: 'Facebook', href: 'https://facebook.com', icon: FacebookIcon },
-    { label: 'Instagram', href: 'https://instagram.com', icon: InstagramIcon },
-    { label: 'X', href: 'https://x.com', icon: XIcon },
-    { label: 'LinkedIn', href: 'https://linkedin.com', icon: LinkedinIcon },
-];
+import Logo from '@/components/icons/brand/logo';
+import { LINK_GROUPS, SOCIALS } from '../constants/footer-links';
 
 const Footer = () => {
     return (

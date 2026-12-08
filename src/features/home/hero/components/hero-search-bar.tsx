@@ -1,8 +1,8 @@
 'use client';
 
-import { LoaderCircle, Search } from 'lucide-react';
+import { useState } from 'react';
+import { Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { Controller, SubmitHandler, useForm } from 'react-hook-form';
 
 import { Button } from '@/components/ui/button';
 import Divider from '@/components/ui/divider';
@@ -26,7 +26,6 @@ import {
     propertyType,
 } from '@/features/search/constants/property-types';
 import { SearchFilters, serialize } from '@/features/search/search-params';
-import { useState } from 'react';
 
 interface HeroSearchValues {
     location: string;

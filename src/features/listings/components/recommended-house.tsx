@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import FeaturedListingCardSkeleton from '@/features/home/featured/components/skeleton/featured-listings-card-skeleton';
-import { useNav } from '@/features/home/featured/hooks/use-nav';
+import { useNav } from '@/hooks/use-nav';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';

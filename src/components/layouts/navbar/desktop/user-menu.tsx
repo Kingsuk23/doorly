@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -20,6 +20,7 @@ import { getInitials } from '@/lib/get-initials';
 import { AUTH_VISIBLE_LINKS } from '../constants/nav-links';
 import UserMenuSkeleton from '../skeletons/user-menu-skeleton';
 import { useAuthModal } from '@/features/auth/stores/auth-modal-states';
+import toast from 'react-hot-toast';
 
 const UserMenu = () => {
     const router = useRouter();
@@ -29,7 +30,13 @@ const UserMenu = () => {
     const openAuthModal = useAuthModal((s) => s.open);
     const closeAuthModal = useAuthModal((s) => s.close);
 
-    const { data: session, isPending } = authClient.useSession();
+    const { data: session, isPending, error } = authClient.useSession();
+
+    useEffect(() => {
+        if (error) {
+            toast.error(error.message);
+        }
+    }, [error]);
 
     return isPending ? (
         <UserMenuSkeleton />

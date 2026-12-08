@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
@@ -34,7 +35,7 @@ const CtaBanner = () => {
                 </p>
 
                 <Button
-                    render={<Link href="/search/us" />}
+                    render={<Link href="/listings/search/us" />}
                     nativeButton={false}
                     size="lg"
                     className="mt-2 h-11 rounded-full px-6"
