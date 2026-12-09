@@ -25,12 +25,23 @@ import { address } from '@/db/schemas/address-db-schema';
 import { city, country, state } from '@/db/schemas/location-db-schema';
 import { ORDER_BY } from '../services/listing-search-sort';
 import { favorite } from '@/db/schemas/favorite-db-schema';
+import { checkLimiter } from '@/lib/check-limiter.';
+import { connection } from 'next/server';
 
 export const getListing = async (
     data: listingFilterParamsInputs,
     location: string,
 ) => {
     try {
+        const { success } = await checkLimiter('getListings');
+
+        if (!success) {
+            throw new AppError(
+                'RATE_LIMITED',
+                `Too many attempts. Try again rater.`,
+            );
+        }
+
         if (!location) {
             throw new AppError(
                 'BAD_REQUEST',

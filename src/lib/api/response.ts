@@ -10,6 +10,7 @@ const STATUS: Record<ErrorCode, number> = {
     NOT_FOUND: 404,
     UPSTREAM_ERROR: 502,
     INTERNAL_ERROR: 500,
+    RATE_LIMITED: 429,
 };
 
 export function handleError(error: unknown): ApiFailure {

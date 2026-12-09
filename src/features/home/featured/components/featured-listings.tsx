@@ -5,13 +5,13 @@ import toast from 'react-hot-toast';
 import { useEffect } from 'react';
 import Link from 'next/link';
 
-import { Button } from '@/components/ui/button';
-import { useNav } from '../../../../hooks/use-nav';
 import { useGetFeaturedListing } from '../queries/featured-listings-queries';
-import FeaturedListingCardSkeleton from './skeleton/featured-listings-card-skeleton';
 import SmallCard from '@/components/shared/small-card';
+import { useNav } from '../../../../hooks/use-nav';
+import { Button } from '@/components/ui/button';
+import FeaturedListingsSkeleton from './skeleton/featured-listings-skeleton';
 
-const FeaturedProperties = () => {
+const FeaturedListings = () => {
     const { handleNav, navRef, canScrollLeft, canScrollRight } = useNav();
 
     const { data: result, isPending, isError, error } = useGetFeaturedListing();
@@ -30,7 +30,10 @@ const FeaturedProperties = () => {
         }
     }, [result, isError, error]);
 
-    if (isError || (result && !result.success)) return null;
+    if (isPending) {
+        return <FeaturedListingsSkeleton />;
+    }
+
     if (featuredListings.length === 0) return null;
 
     return (
@@ -80,10 +83,6 @@ const FeaturedProperties = () => {
                 className="flex gap-3 items-center overflow-x-auto scroll-smooth scrollbar-none mt-6 py-1"
                 ref={navRef}
             >
-                {isPending &&
-                    Array.from({ length: 15 }).map((_, index) => (
-                        <FeaturedListingCardSkeleton key={index} />
-                    ))}
                 {featuredListings.map((featuredListing) => (
                     <Link
                         key={featuredListing.id}
@@ -107,4 +106,4 @@ const FeaturedProperties = () => {
     );
 };
 
-export default FeaturedProperties;
+export default FeaturedListings;

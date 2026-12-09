@@ -17,12 +17,12 @@ import { featuredListingCacheKey } from '@/lib/cache-keys';
 
 export const getFeaturedListing = async () => {
     try {
-        const { success, retryAfter } = await checkLimiter('featureListings');
+        const { success } = await checkLimiter('featureListings');
 
         if (!success) {
             throw new AppError(
                 'RATE_LIMITED',
-                `Too many attempts. Try again in ${retryAfter}s.`,
+                `Too many attempts. Try again rater.`,
             );
         }
 

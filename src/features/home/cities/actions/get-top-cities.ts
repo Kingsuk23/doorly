@@ -1,19 +1,30 @@
 'use server';
 
-import { db } from '@/db';
+import { and, desc, eq, isNull, sql } from 'drizzle-orm';
+
+import { property } from '@/db/schemas/property-db-schema';
 import { address } from '@/db/schemas/address-db-schema';
 import { listing } from '@/db/schemas/listing-db-schema';
 import { city } from '@/db/schemas/location-db-schema';
 import { media } from '@/db/schemas/media-db-schema';
-import { property } from '@/db/schemas/property-db-schema';
-import { handleError } from '@/lib/api/response';
-import { ok } from '@/lib/api/result';
+import { checkLimiter } from '@/lib/check-limiter.';
 import { citiesCacheKey } from '@/lib/cache-keys';
+import { handleError } from '@/lib/api/response';
+import { AppError, ok } from '@/lib/api/result';
 import { redisCache } from '@/lib/redis-cache';
-import { and, desc, eq, isNull, sql } from 'drizzle-orm';
+import { db } from '@/db';
 
 export const getTopCities = async (limit = 8) => {
     try {
+        const { success } = await checkLimiter('topCities');
+
+        if (!success) {
+            throw new AppError(
+                'RATE_LIMITED',
+                `Too many attempts. Try again rater.`,
+            );
+        }
+
         const topCities = await redisCache(
             citiesCacheKey.topCities,
             2592000,
