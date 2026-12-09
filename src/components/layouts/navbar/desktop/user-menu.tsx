@@ -32,12 +32,6 @@ const UserMenu = () => {
 
     const { data: session, isPending, error } = authClient.useSession();
 
-    useEffect(() => {
-        if (error) {
-            toast.error(error.message);
-        }
-    }, [error]);
-
     return isPending ? (
         <UserMenuSkeleton />
     ) : session ? (

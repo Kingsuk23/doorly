@@ -11,12 +11,6 @@ interface MobileUserMenuProps {
 const MobileUserMenu = ({ setOpen }: MobileUserMenuProps) => {
     const { data: session, isPending, error } = authClient.useSession();
 
-    useEffect(() => {
-        if (error) {
-            toast.error(error.message);
-        }
-    }, [error]);
-
     return (
         <>
             <MobileMenuHeader
