@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import FeaturedListingCardSkeleton from './featured-listing-card-skeleon';
 
 const FeaturedListingsSkeleton = () => {
     return (
@@ -25,23 +26,7 @@ const FeaturedListingsSkeleton = () => {
             </div>
             <div className="flex gap-3 items-center overflow-x-auto scroll-smooth scrollbar-none mt-6 py-1">
                 {Array.from({ length: 15 }).map((_, index) => (
-                    <Card className="p-2 gap-2 shrink-0" key={index}>
-                        <CardHeader className="aspect-video w-50 p-0">
-                            <Skeleton className="size-full rounded-lg" />
-                        </CardHeader>
-
-                        <CardContent className="p-0 space-y-1">
-                            <Skeleton className="h-5 w-3/4" />
-
-                            <Skeleton className="h-3.5 w-1/3" />
-
-                            <Skeleton className="h-3.5 w-4/5" />
-
-                            <div className="pt-1">
-                                <Skeleton className="h-5 w-20" />
-                            </div>
-                        </CardContent>
-                    </Card>
+                    <FeaturedListingCardSkeleton key={index} />
                 ))}
             </div>
         </div>

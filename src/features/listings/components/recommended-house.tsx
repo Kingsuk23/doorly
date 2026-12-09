@@ -2,12 +2,13 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import FeaturedListingCardSkeleton from '@/features/home/featured/components/skeleton/featured-listings-card-skeleton';
+
 import { useNav } from '@/hooks/use-nav';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRecommendedHouse } from '../queries/listing-queries';
+import FeaturedListingCardSkeleton from '@/features/home/featured/components/skeleton/featured-listing-card-skeleon';
 
 interface RecommendedHouseProps {
     lat: number | undefined | null;

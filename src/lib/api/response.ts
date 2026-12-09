@@ -1,5 +1,7 @@
+import { unstable_rethrow } from 'next/navigation';
 import { NextResponse } from 'next/server';
 import { ZodError } from 'zod';
+
 import { ApiFailure, ApiResponse, AppError, ErrorCode, fail } from './result';
 
 const STATUS: Record<ErrorCode, number> = {
@@ -14,6 +16,7 @@ const STATUS: Record<ErrorCode, number> = {
 };
 
 export function handleError(error: unknown): ApiFailure {
+    unstable_rethrow(error);
     if (error instanceof AppError) {
         return fail(error.code, error.message, error.details);
     }
