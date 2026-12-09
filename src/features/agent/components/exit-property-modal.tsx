@@ -9,7 +9,8 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { toast } from '@/components/ui/toast';
-import { deleteListingById } from '@/features/listings/actions/listing-action';
+import { deleteListingById } from '@/features/listings/actions/listing-agent-action';
+
 import { Loader } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';

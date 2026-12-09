@@ -17,15 +17,15 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import {
-    getPriceRange,
     SALE_PRICE_RANGES,
     SALE_PRICE_FILTER_OPTIONS,
-} from '@/features/search/constants/price-ranges';
+} from '@/features/home/hero/constants/price-ranges';
 import {
     PROPERTY_TYPE_FILTER_OPTIONS,
     propertyType,
-} from '@/features/search/constants/property-types';
-import { SearchFilters, serialize } from '@/features/search/search-params';
+} from '@/features/home/hero/constants/property-types';
+import { SearchFilters, serialize } from '@/lib/search-params';
+import { getPriceRange } from '../services/get-price-range';
 
 interface HeroSearchValues {
     location: string;

@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import AgentProfileCard from './agent-profile-card';
 import ListingDataTable from './table/listing-data-table';
 import { listingColumns } from './table/listing-columns';
-import { getListingByAgentUserId } from '@/features/listings/actions/listing-action';
+import { getListingByAgentUserId } from '@/features/listings/actions/listing-agent-action';
 
 const AgentProfileContent = async () => {
     const [result, listingData] = await Promise.all([

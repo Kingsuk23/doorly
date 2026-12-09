@@ -1,6 +1,6 @@
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { mediaTableType } from '@/db/schemas/media-db-schema';
-import { useFilter } from '@/features/search/hooks/use-filter';
+import { useFilter } from '@/hooks/use-filter';
 import { useSlider } from '@/hooks/use-slider';
 import { cn } from 'cn';
 import Image from 'next/image';

@@ -71,23 +71,20 @@ export const listingFilterParamsSchemas = z.object({
             'area_desc',
         ])
         .default('newest'),
-    property_type: z
-        .enum([
-            'studio',
-            'land',
-            'commercial',
-            'townhouse',
-            'condo',
-            'duplex',
-            'house',
-            'villa',
-            'apartment',
-            'single-family',
-            'Multi-family',
-            '',
-        ])
-        .optional(),
-
+    property_type: z.enum([
+        'studio',
+        'land',
+        'commercial',
+        'townhouse',
+        'condo',
+        'duplex',
+        'house',
+        'villa',
+        'apartment',
+        'single-family',
+        'multi-family',
+        '',
+    ]),
     min_price: z.number(),
     max_price: z.number(),
     bedrooms: z.number(),

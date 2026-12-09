@@ -1,30 +1,33 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import LocationSearch from '@/features/search/components/location-search';
 import { Filter, Loader, Save } from 'lucide-react';
-import { useSaveSearchMutation } from '../queries/save-search-queries';
-import { useEffect, useState } from 'react';
-import { toast } from '@/components/ui/toast';
 import { useUrl } from 'nextjs-current-url';
-import FilterDrawer from '../../filters/components/filter-drawer';
+import { useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
+import dynamic from 'next/dynamic';
+
+import { Button } from '@/components/ui/button';
+import LocationSearch from '@/components/shared/location-search';
+import { useSaveSearchMutation } from '../queries/save-search-queries';
+
+const FilterDrawer = dynamic(
+    () => import('../../listing-result-page/components/filters/filter-drawer'),
+    { ssr: false },
+);
 
 const SearchToolbar = () => {
     const [open, setOpen] = useState(false);
 
     const { href: currentUrl } = useUrl() ?? {};
+
     const { mutate, isPending, isError, error, isSuccess } =
         useSaveSearchMutation();
 
     useEffect(() => {
-        if (isError) {
-            toast.add({ type: 'error', description: error.message });
-        }
         if (isSuccess) {
-            toast.add({
-                type: 'success',
-                description: 'successfully save this search',
-            });
+            toast.success('successfully save this search');
+        } else if (isError) {
+            toast.error(error.message ?? 'Something went wrong');
         }
     }, [error, isError, isSuccess]);
 

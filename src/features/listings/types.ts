@@ -1,4 +1,4 @@
-export type cardData = {
+export type listing = {
     id: string | null;
     createdAt: Date | null;
     price: string | null;

@@ -1,18 +1,22 @@
-import ListingsContent from '@/features/listings/components/listing-content';
-import ListingContentSkeleton from '@/features/listings/components/skeleton/listing-content-skeleton';
 import { Suspense } from 'react';
 
-const Listings = ({
+import ListingContentSkeleton from '@/features/listings/components/skeleton/listing-content-skeleton';
+import ListingsResultContent from '@/features/listing-result-page/components/listing-result-content';
+
+const ListingsResult = ({
     searchParams,
     params,
 }: PageProps<'/listings/search/[query]'>) => {
     return (
         <main className="max-w-7xl mx-auto flex flex-col justify-between md:px-4 px-2">
             <Suspense fallback={<ListingContentSkeleton />}>
-                <ListingsContent params={params} searchParams={searchParams} />
+                <ListingsResultContent
+                    params={params}
+                    searchParams={searchParams}
+                />
             </Suspense>
         </main>
     );
 };
 
-export default Listings;
+export default ListingsResult;
