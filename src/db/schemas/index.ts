@@ -23,6 +23,7 @@ import { saveSearch } from './save-search-db-schema';
 import { openHouse } from './open-house-db-schema';
 import { saleHistory } from './sale-history-db-schema';
 import { taxHistory } from './tax-history-db-schema';
+import { tour } from './tour-db-schema';
 
 export const schemas = {
     user,
@@ -53,4 +54,5 @@ export const schemas = {
     openHouse,
     saleHistory,
     taxHistory,
+    tour,
 };

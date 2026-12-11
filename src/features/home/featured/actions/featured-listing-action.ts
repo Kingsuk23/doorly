@@ -11,7 +11,7 @@ import { media } from '@/db/schemas/media-db-schema';
 import { property } from '@/db/schemas/property-db-schema';
 import { handleError } from '@/lib/api/response';
 import { AppError, ok } from '@/lib/api/result';
-import { checkLimiter } from '@/lib/check-limiter.';
+import { checkLimiter } from '@/lib/check-limiter';
 import { redisCache } from '@/lib/redis-cache';
 import { featuredListingCacheKey } from '@/lib/cache-keys';
 

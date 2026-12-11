@@ -1,10 +1,16 @@
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import FeaturedListingCardSkeleton from './featured-listing-card-skeleon';
+import { cn } from 'cn';
 
-const FeaturedListingsSkeleton = () => {
+interface FeaturedListingsSkeletonProps {
+    className?: string;
+}
+
+const FeaturedListingsSkeleton = ({
+    className,
+}: FeaturedListingsSkeletonProps) => {
     return (
-        <div className="px-4 md:px-9 mt-12">
+        <div className={cn('px-4 md:px-9 mt-12', className)}>
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <Skeleton className="h-4 w-75 rounded-full" />
 

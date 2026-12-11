@@ -1,7 +1,6 @@
 import { defineRelations } from 'drizzle-orm';
 
 import { schemas } from './schemas';
-import { taxHistory } from './schemas/tax-history-db-schema';
 
 export const relations = defineRelations(schemas, (r) => ({
     user: {
@@ -40,6 +39,18 @@ export const relations = defineRelations(schemas, (r) => ({
         saveSearch: r.many.saveSearch({
             from: r.user.id,
             to: r.saveSearch.userId,
+        }),
+
+        tourUser: r.many.tour({
+            from: r.user.id,
+            to: r.tour.userId,
+            alias: 'tour_user',
+        }),
+
+        tourAgent: r.many.tour({
+            from: r.user.id,
+            to: r.tour.agentUserId,
+            alias: 'tour_agent',
         }),
     },
     session: {
@@ -109,6 +120,10 @@ export const relations = defineRelations(schemas, (r) => ({
         taxHistory: r.many.taxHistory({
             from: r.property.id,
             to: r.taxHistory.propertyId,
+        }),
+        tour: r.many.tour({
+            from: r.property.id,
+            to: r.tour.propertyId,
         }),
     },
 
@@ -373,6 +388,25 @@ export const relations = defineRelations(schemas, (r) => ({
     taxHistory: {
         property: r.one.property({
             from: r.taxHistory.propertyId,
+            to: r.property.id,
+        }),
+    },
+
+    tour: {
+        user: r.one.user({
+            from: r.tour.userId,
+            to: r.user.id,
+            alias: 'tour_user',
+        }),
+
+        agent: r.one.user({
+            from: r.tour.agentUserId,
+            to: r.user.id,
+            alias: 'tou_agent',
+        }),
+
+        property: r.one.property({
+            from: r.tour.propertyId,
             to: r.property.id,
         }),
     },

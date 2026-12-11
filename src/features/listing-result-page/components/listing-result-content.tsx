@@ -1,5 +1,5 @@
 import { getListing } from '@/features/listing-result-page/actions/listing-search-action';
-import SearchToolbar from '@/features/listings/components/search-toolbar';
+import SearchToolbar from '@/features/listing-result-page/components/search-toolbar';
 import { loadSearchParams } from '@/lib/search-params';
 import PropertyTypeFilters from './filters/property-type-filter';
 import SortDropdown from './filters/sort-dropdown';

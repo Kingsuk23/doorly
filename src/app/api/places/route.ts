@@ -2,15 +2,30 @@ import { NextRequest } from 'next/server';
 
 import { respond, handleError } from '@/lib/api/response';
 import { AppError, ok } from '@/lib/api/result';
+import { checkLimiter } from '@/lib/check-limiter';
+import { redisClient } from '@/lib/redis/redis-client';
 
 export async function GET(req: NextRequest) {
     try {
+        const { success } = await checkLimiter('places');
+
+        if (!success) {
+            throw new AppError(
+                'RATE_LIMITED',
+                'Too many request. Try again later',
+            );
+        }
+
         const p = req.nextUrl.searchParams;
 
         const categories = p.get('categories');
         const lat = Number(p.get('lat'));
         const lng = Number(p.get('lng'));
         const radius = Number(p.get('radius'));
+        const address_id = p.get('address_id');
+
+        const cached = await redisClient.get(`places-${address_id}`);
+        if (cached !== null) return respond(ok(cached));
 
         if (!categories || ![lat, lng, radius].every(Number.isFinite)) {
             throw new AppError('BAD_REQUEST', 'Invalid point');
@@ -58,6 +73,8 @@ export async function GET(req: NextRequest) {
                 isced: raw['isced:level'] ?? null,
             };
         });
+
+        await redisClient.set(`places-${address_id}`, places, { ex: 2592000 });
 
         return respond(ok(places));
     } catch (error) {

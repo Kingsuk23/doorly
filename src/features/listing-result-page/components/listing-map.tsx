@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MapRef, Marker } from 'react-map-gl/maplibre';
+import { MapRef, Marker, NavigationControl } from 'react-map-gl/maplibre';
 
 import { listing } from '../../listings/types';
 import BaseMap from '@/components/shared/base-map';
@@ -84,6 +84,8 @@ const ListingMap = ({ listings, currentHoverCard }: ListingMapProps) => {
                 attributionControl={{ compact: true }}
                 style={{ width: '100%', height: '100%' }}
             >
+                <NavigationControl position="top-right" showCompass={false} />
+
                 {located.map((item) => {
                     const active = item.id === activeId;
                     return (

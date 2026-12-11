@@ -1,3 +1,5 @@
+import { TravelModeType } from '../listing-details-page/constants/tarvel-mode';
+
 type GeoapifyResultType =
     | 'unknown'
     | 'amenity'
@@ -107,13 +109,11 @@ export type TravelResult = {
     timeS: number;
 } | null;
 
-export type TravelMode = 'car' | 'train' | 'bike' | 'walk';
-
 export interface FetchRoutingTimeParams {
     from_lat: number;
     from_lng: number;
     to_lat: number;
     to_lng: number;
-    mode: TravelMode;
+    mode: TravelModeType;
     signal?: AbortSignal;
 }

@@ -1,11 +1,7 @@
 'use client';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-import Map, {
-    MapProps,
-    MapRef,
-    NavigationControl,
-} from 'react-map-gl/maplibre';
+import Map, { MapProps, MapRef } from 'react-map-gl/maplibre';
 import { setWorkerUrl } from 'maplibre-gl';
 import { Ref } from 'react';
 
@@ -36,7 +32,6 @@ const BaseMap = ({
             style={{ width: '100%', height: '100%' }}
             {...props}
         >
-            <NavigationControl position="top-right" showCompass={false} />
             {children}
         </Map>
     );

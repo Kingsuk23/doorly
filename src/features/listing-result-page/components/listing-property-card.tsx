@@ -51,7 +51,8 @@ const ListingPropertyCard = ({
             </Link>
             <LikeButton
                 propertyId={listing.propertyId}
-                likedId={listing.likedId}
+                likedId={listing.likedId ?? ''}
+                className="absolute top-4 right-4"
             />
         </Card>
     );

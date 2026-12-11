@@ -1,12 +1,28 @@
 import { handleError, respond } from '@/lib/api/response';
 import { AppError, ok } from '@/lib/api/result';
+import { checkLimiter } from '@/lib/check-limiter';
+import { redisClient } from '@/lib/redis/redis-client';
 import { format, subDays, subYears } from 'date-fns';
 
 export async function GET(req: Request) {
     try {
+        const { success } = await checkLimiter('weather');
+
+        if (!success) {
+            throw new AppError(
+                'RATE_LIMITED',
+                'Too many request. Try again later',
+            );
+        }
+
         const { searchParams } = new URL(req.url);
         const lat = searchParams.get('lat');
         const lon = searchParams.get('lon');
+
+        const address_id = searchParams.get('address_id');
+
+        const cached = await redisClient.get(`weather-${address_id}`);
+        if (cached !== null) return respond(ok(cached));
 
         const currentDate = subDays(new Date(), 5);
         const oneYearBack = subYears(currentDate, 1);
@@ -81,6 +97,9 @@ export async function GET(req: Request) {
             humidity: Math.round(avg(v.humidity) * 10) / 10,
         }));
 
+        await redisClient.set(`weather-${address_id}`, result, {
+            ex: 2592000,
+        });
         return respond(ok(result));
     } catch (error) {
         return respond(handleError(error));

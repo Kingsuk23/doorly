@@ -691,52 +691,6 @@ export const getPropertiesByUser = async () => {
     }
 };
 
-export const getPropertyId = async (id: string) => {
-    try {
-        if (!id) throw new AppError('BAD_REQUEST', 'Id not found');
-
-        const session = await auth.api.getSession({
-            headers: await headers(),
-        });
-
-        const userId = session?.user.id;
-
-        const foundProperty = await db.query.property.findFirst({
-            where: { id },
-            with: {
-                media: true,
-                listing: { with: { openHouse: true } },
-                address: {
-                    with: {
-                        city: { with: { state: true } },
-                        postalCode: true,
-                    },
-                },
-                propertyMember: {
-                    where: { role: 'agent' },
-                    limit: 1,
-                    with: {
-                        user: { with: { agent: { with: { broker: true } } } },
-                    },
-                },
-                saleHistory: true,
-                taxHistory: true,
-                propertyFeatures: {
-                    with: { feature: { with: { category: true } } },
-                },
-                propertyType: true,
-                ...(userId && {
-                    favorite: { where: { userId } },
-                }),
-            },
-        });
-
-        return ok(foundProperty);
-    } catch (error) {
-        return handleError(error);
-    }
-};
-
 export const recommendedProperty = async (
     lat: number | null | undefined,
     lng: number | null | undefined,

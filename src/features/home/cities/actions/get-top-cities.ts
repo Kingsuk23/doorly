@@ -7,7 +7,7 @@ import { address } from '@/db/schemas/address-db-schema';
 import { listing } from '@/db/schemas/listing-db-schema';
 import { city } from '@/db/schemas/location-db-schema';
 import { media } from '@/db/schemas/media-db-schema';
-import { checkLimiter } from '@/lib/check-limiter.';
+import { checkLimiter } from '@/lib/check-limiter';
 import { citiesCacheKey } from '@/lib/cache-keys';
 import { handleError } from '@/lib/api/response';
 import { AppError, ok } from '@/lib/api/result';

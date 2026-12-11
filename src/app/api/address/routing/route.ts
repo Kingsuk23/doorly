@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 
 import { respond, handleError } from '@/lib/api/response';
 import { AppError, ok } from '@/lib/api/result';
+import { checkLimiter } from '@/lib/check-limiter';
 
 const MODES = {
     car: 'drive',
@@ -12,6 +13,15 @@ const MODES = {
 
 export async function GET(req: NextRequest) {
     try {
+        const { success } = await checkLimiter('routing');
+
+        if (!success) {
+            throw new AppError(
+                'RATE_LIMITED',
+                'Too many request. Try again later',
+            );
+        }
+
         const p = req.nextUrl.searchParams;
 
         const modeKey = p.get('mode') as keyof typeof MODES | null;

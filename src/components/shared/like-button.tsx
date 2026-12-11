@@ -14,7 +14,7 @@ import toast from 'react-hot-toast';
 import { cn } from 'cn';
 
 interface LikeButtonProps {
-    likedId: string | null;
+    likedId: string | undefined;
     propertyId: string | null;
     className?: string;
 }
@@ -56,7 +56,7 @@ const LikeButton = ({ propertyId, likedId, className }: LikeButtonProps) => {
 
     return (
         <Button
-            className={cn('absolute right-4 top-4 rounded-full ', className)}
+            className={cn('rounded-full ', className)}
             onClick={handleLike}
             aria-label={
                 optimisticLike ? 'Remove from favorites' : 'Add to favorites'

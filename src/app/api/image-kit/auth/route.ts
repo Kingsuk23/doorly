@@ -1,17 +1,21 @@
 import { getUploadAuthParams } from '@imagekit/next/server';
 
 import { handleError, respond } from '@/lib/api/response';
-import { auth } from '@/lib/auth/auth';
 import { AppError, ok } from '@/lib/api/result';
-import { headers } from 'next/headers';
+import { requireSession } from '@/lib/auth/require-session';
+import { checkLimiter } from '@/lib/check-limiter';
 
 export async function GET() {
     try {
-        const session = await auth.api.getSession({
-            headers: await headers(),
-        });
+        const { success } = await checkLimiter('imageKit');
 
-        if (!session) throw new AppError('UNAUTHORIZED', 'Please sign in');
+        if (!success) {
+            throw new AppError(
+                'RATE_LIMITED',
+                'Too many request. Try again later',
+            );
+        }
+        await requireSession();
 
         const privateKey = process.env.IMAGEKIT_PRIVATE_KEY;
         const publicKey = process.env.IMAGEKIT_PUBLIC_KEY;

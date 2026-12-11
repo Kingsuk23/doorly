@@ -3,9 +3,19 @@ import { NextRequest } from 'next/server';
 import { GeoapifyAutocompleteJSON } from '@/features/address/types';
 import { respond, handleError } from '@/lib/api/response';
 import { AppError, ok } from '@/lib/api/result';
+import { checkLimiter } from '@/lib/check-limiter';
 
 export async function GET(req: NextRequest) {
     try {
+        const { success } = await checkLimiter('addressAutoComplete');
+
+        if (!success) {
+            throw new AppError(
+                'RATE_LIMITED',
+                'Too many request. Try again later',
+            );
+        }
+
         const text = req.nextUrl.searchParams.get('text')?.trim() ?? '';
 
         if (text?.length < 3) {
