@@ -1,3 +1,5 @@
+"use server";
+
 import { propertyStepProgress } from "@/db/schemas/property-step-progress-db-schema";
 import { propertyMember } from "@/db/schemas/property-member-db-schema";
 import { propertyType } from "@/db/schemas/property-type-db-schema";
@@ -9,6 +11,11 @@ import { user } from "@/db/schemas/user-db-schema";
 import { handleError } from "@/lib/api/response";
 import { ok } from "@/lib/api/result";
 import { db } from "@/db";
+import { PROPERTY_ORDER_BY } from "../services/properties-order-by";
+import { PropertySortValue } from "../constants/property-sort-option";
+import { UserPropertyType } from "../types";
+
+const LIMIT = 6;
 
 export const getPropertyCount = async () => {
   try {
@@ -32,23 +39,50 @@ export const getPropertyCount = async () => {
   }
 };
 
-export const getPropertiesByUser = async () => {
+export const getPropertiesByUser = async ({
+  page,
+  sort,
+  status,
+  propertyType: filterPropertyType,
+}: UserPropertyType) => {
   try {
     const session = await requireSession();
 
-    const properties = await db
+    const propertiesCount = db
+      .select({
+        total: count(),
+      })
+      .from(property)
+      .innerJoin(
+        propertyMember,
+        and(
+          eq(propertyMember.propertyId, property.id),
+          eq(propertyMember.userId, session.user.id),
+          eq(propertyMember.role, "owner"),
+        ),
+      )
+      .innerJoin(
+        propertyType,
+        and(
+          eq(propertyType.id, property.propertyTypeId),
+          filterPropertyType
+            ? eq(propertyType.slug, filterPropertyType)
+            : undefined,
+        ),
+      )
+      .leftJoin(
+        propertyStepProgress,
+        eq(propertyStepProgress.propertyId, property.id),
+      )
+      .where(status ? eq(property.releaseStatus, status) : undefined);
+
+    const propertiesQuery = db
       .select({
         id: property.id,
         property_type: propertyType.name,
         status: property.releaseStatus,
-
-        bedrooms: property.bedrooms,
-
-        bathrooms: property.bathrooms,
-        garage: property.garageSpaces,
         area_size: property.livingAreaSqft,
         created_at: property.createdAt,
-        build_year: property.yearBuilt,
         stepId: propertyStepProgress.stepId,
       })
       .from(property)
@@ -60,13 +94,30 @@ export const getPropertiesByUser = async () => {
           eq(propertyMember.role, "owner"),
         ),
       )
-      .leftJoin(propertyType, eq(propertyType.id, property.propertyTypeId))
+      .innerJoin(
+        propertyType,
+        and(
+          eq(propertyType.id, property.propertyTypeId),
+          filterPropertyType
+            ? eq(propertyType.slug, filterPropertyType)
+            : undefined,
+        ),
+      )
       .leftJoin(
         propertyStepProgress,
         eq(propertyStepProgress.propertyId, property.id),
-      );
+      )
+      .where(status ? eq(property.releaseStatus, status) : undefined)
+      .orderBy(...PROPERTY_ORDER_BY[sort])
+      .limit(LIMIT)
+      .offset((page - 1) * LIMIT);
 
-    if (properties.length === 0) return ok([]);
+    const [properties, [{ total }]] = await Promise.all([
+      propertiesQuery,
+      propertiesCount,
+    ]);
+
+    if (properties.length === 0) return ok({ items: [], total });
 
     const agentRows = await db
       .select({
@@ -97,12 +148,12 @@ export const getPropertiesByUser = async () => {
       agentsByProperty.set(a.propertyId, list);
     }
 
-    const result = properties.map((p) => ({
+    const items = properties.map((p) => ({
       ...p,
       agents: agentsByProperty.get(p.id) ?? [],
     }));
 
-    return ok(result);
+    return ok({ items, total });
   } catch (error) {
     return handleError(error);
   }

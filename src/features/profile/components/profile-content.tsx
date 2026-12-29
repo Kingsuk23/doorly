@@ -3,8 +3,6 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth/auth";
 
-import PropertiesDataTable from "./table/properties-data-table";
-import { propertiesColumns } from "./table/properties-columns";
 import {
   getPropertyCount,
   getAgentCount,
@@ -21,7 +19,9 @@ import Panel from "@/components/shared/panel";
 import LikedPropertyCard from "./liked-property-card";
 import TourCard from "./tour-card";
 import { getAllToursByUserId } from "../actions/booked-tour-action";
-import { get } from "node:http";
+import { saveSearchByUserId } from "../actions/save-search-action";
+import SavedSearchCard from "./save-search-card";
+import PropertyList from "./property-list";
 
 const ProfileContent = async () => {
   const session = await auth.api.getSession({
@@ -35,19 +35,24 @@ const ProfileContent = async () => {
 
   const [
     countResult,
-    propertiesResult,
     activeListingCount,
     getAllAgentCount,
     getFavorites,
     getTours,
+    saveSearches,
   ] = await Promise.all([
     getPropertyCount(),
-    getPropertiesByUser(),
     getListingCount(),
     getAgentCount(),
     getAllFavoritesByUserId(),
     getAllToursByUserId(),
+    saveSearchByUserId(),
   ]);
+
+  if (!saveSearches?.success) {
+    toast.error(saveSearches.error.message);
+    return;
+  }
 
   if (!getTours?.success) {
     toast.error(getTours.error.message);
@@ -61,11 +66,6 @@ const ProfileContent = async () => {
 
   if (!getFavorites?.success) {
     toast.error(getFavorites.error.message);
-    return;
-  }
-
-  if (!propertiesResult?.success) {
-    toast.error(propertiesResult.error.message);
     return;
   }
 
@@ -131,8 +131,8 @@ const ProfileContent = async () => {
           <ProfileStats stats={stats} />
         </div>
       </div>
-      <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 mt-10 gap-3">
-        <Panel className="lg:col-span-2">
+      <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <Panel className="min-w-0 lg:col-span-2">
           <p className="text-lg font-semibold">Liked properties</p>
           <div className="mt-4 flex max-h-80 flex-col space-y-4 overflow-y-auto p-px no-scrollbar">
             {getFavorites.data.length === 0 ? (
@@ -161,7 +161,7 @@ const ProfileContent = async () => {
             )}
           </div>
         </Panel>
-        <Panel className="h-fit">
+        <Panel className="min-w-0">
           <p className="text-lg font-semibold">Booked tour</p>
 
           <div className="mt-4 flex max-h-80 flex-col space-y-4 overflow-y-auto p-px no-scrollbar">
@@ -191,11 +191,39 @@ const ProfileContent = async () => {
             )}
           </div>
         </Panel>
+
+        <Panel className="min-w-0">
+          <p className="text-lg font-semibold">Save search</p>
+
+          <div className="mt-4 flex max-h-80 flex-col space-y-4 overflow-y-auto p-px no-scrollbar">
+            {saveSearches.data.length === 0 ? (
+              <div className="flex flex-col items-center justify-center gap-2 rounded-lg px-4 py-10 text-center">
+                <Calendar
+                  className="size-10 text-muted-foreground"
+                  aria-hidden
+                />
+                <p className="font-semibold">No search save yet</p>
+                <p className="max-w-xs text-sm text-muted-foreground">
+                  Save a search on the listings page and it will appear here.
+                </p>
+              </div>
+            ) : (
+              saveSearches.data.map((search) => (
+                <SavedSearchCard
+                  key={search.id}
+                  url={search.url}
+                  title={search.title}
+                  createdAt={search.createdAt}
+                />
+              ))
+            )}
+          </div>
+        </Panel>
+        <Panel className="min-w-0 overflow-x-auto lg:col-span-2">
+          <p className="text-lg font-semibold">Properties</p>
+          <PropertyList />
+        </Panel>
       </div>
-      <PropertiesDataTable
-        columns={propertiesColumns}
-        data={propertiesResult.data}
-      />
     </>
   );
 };
