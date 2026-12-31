@@ -1,20 +1,58 @@
-import { featuredListingType } from '@/db/schemas/featured-listing-db-schema';
-import { listingType } from '@/db/schemas/listing-db-schema';
-import { listingStepProgressType } from '@/db/schemas/listing-step-progress-db-schema';
+import { PropertyTypes } from "../listing-result-page/constants/proeprty-types";
+import { PropertySortValue } from "../profile/constants/property-sort-option";
+import { ListingSortValue } from "./constants/listing-sort-options";
+import { ListingStatusFilterType } from "./constants/listing-status-options";
+import { ListingStatus } from "./constants/listing-statuses";
+import { ListingTypeValueType } from "./constants/listing-types";
 
-export type listingRow = Omit<
-    listingType & {
-        listingStepProgress: listingStepProgressType | null;
-        featuredListing: featuredListingType | null;
-    },
-    | 'agentId'
-    | 'updatedAt'
-    | 'currency'
-    | 'price_per_sqft'
-    | 'sold_at'
-    | 'mls_number'
-    | 'description'
-    | 'createdAt'
-    | 'expires_at'
-    | 'sold_price'
->;
+export type listingResult = {
+  id: string;
+  propertyId: string;
+  status:
+    | "draft"
+    | "pending"
+    | "expired"
+    | "active"
+    | "sold"
+    | "rented"
+    | "withdrawn";
+  listing_type: "rent" | "sale";
+  price: string | null;
+  sold_at: Date | null;
+  sold_price: number | null;
+  title: string | null;
+  property: {
+    id: string;
+    favoriteCount: number;
+    viewCount: number;
+    queryCount: number;
+    media: {
+      url: string;
+    }[];
+  } | null;
+  listingStepProgress: {
+    id: string;
+    stepId:
+      | "review_publish_c"
+      | "basic_c"
+      | "pricing_c"
+      | "schedule_c"
+      | "media_c";
+  } | null;
+  featuredListing: {
+    id: string;
+  } | null;
+};
+
+export type listingRow = {
+  items: listingResult[];
+  total: number;
+};
+
+export type FilterParams = {
+  status: ListingStatusFilterType;
+  listing_type: ListingTypeValueType;
+  page: number;
+  sort: ListingSortValue;
+  propertyType: PropertyTypes;
+};
