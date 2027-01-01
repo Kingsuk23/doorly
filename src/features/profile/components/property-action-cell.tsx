@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "@/components/ui/toast";
+import { toast } from "react-hot-toast";
 import { deleteProperty } from "@/features/properties/actions/property-actions";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -55,10 +55,7 @@ const PropertyActionCell = ({
         setOpen(false);
         router.refresh();
       } catch {
-        toast.add({
-          type: "error",
-          description: "Failed to delete property",
-        });
+        toast.error("Failed to delete property");
       }
     });
   };

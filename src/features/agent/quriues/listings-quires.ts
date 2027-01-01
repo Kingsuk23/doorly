@@ -2,7 +2,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { getListingByAgentUserId } from "../actions/listing-actions";
 import { FilterParams } from "../types";
 
-export const listingsKey = {
+const listingsKey = {
   getListingsByUserId: (filter: FilterParams) => [
     "get_listing_by_user_id",
     filter,

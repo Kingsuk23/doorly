@@ -1,8 +1,6 @@
 import { PropertyTypes } from "../listing-result-page/constants/proeprty-types";
-import { PropertySortValue } from "../profile/constants/property-sort-option";
 import { ListingSortValue } from "./constants/listing-sort-options";
 import { ListingStatusFilterType } from "./constants/listing-status-options";
-import { ListingStatus } from "./constants/listing-statuses";
 import { ListingTypeValueType } from "./constants/listing-types";
 
 export type listingResult = {
@@ -42,11 +40,6 @@ export type listingResult = {
   featuredListing: {
     id: string;
   } | null;
-};
-
-export type listingRow = {
-  items: listingResult[];
-  total: number;
 };
 
 export type FilterParams = {

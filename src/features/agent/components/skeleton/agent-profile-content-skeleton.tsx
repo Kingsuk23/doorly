@@ -1,4 +1,3 @@
-import TableSkeleton from "@/components/shared/skeleton/table-skeleton";
 import AgentProfileCardSkeleton from "./agent-profile-card-skeleton";
 import Panel from "@/components/shared/panel";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -40,7 +39,10 @@ const AgentProfileContentSkeleton = () => {
 
           <div className="mt-4 flex max-h-80 flex-col space-y-4 overflow-y-auto p-px no-scrollbar">
             {Array.from({ length: 8 }).map((_, idx) => (
-              <Card className="flex w-full min-w-0 shrink-0 flex-row items-start gap-3 rounded-lg p-3">
+              <Card
+                className="flex w-full min-w-0 shrink-0 flex-row items-start gap-3 rounded-lg p-3"
+                key={idx}
+              >
                 <Skeleton className="size-9 shrink-0 rounded-md" />
 
                 <div className="flex min-w-0 flex-1 flex-col gap-2">

@@ -43,7 +43,6 @@ const AgentProfileContent = async () => {
         brokerName={broker?.name ?? ""}
         agentId={agent?.id}
         avatarId={user?.imageId}
-        id={user?.id}
       />
       <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Panel className="min-w-0 overflow-x-auto lg:col-span-2">

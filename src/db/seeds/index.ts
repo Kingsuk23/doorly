@@ -11,8 +11,11 @@ import { seedFeaturedListing } from "./seed-featured-listing";
 import { seedOpenHouse } from "./seed-open-house";
 import { seedSaleHistory } from "./seed-sale-history";
 import { seedTaxHistory } from "./seed-tax-history";
+import { seedActivity } from "./seed-activity";
+import { generateAddresses } from "./seed-address";
 
 async function main() {
+  await generateAddresses();
   await seedUsers();
   await seedBroker();
   await seedAgents();
@@ -26,6 +29,7 @@ async function main() {
   await seedOpenHouse();
   await seedSaleHistory();
   await seedTaxHistory();
+  await seedActivity;
 }
 
 main()

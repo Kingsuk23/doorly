@@ -7,7 +7,6 @@ import {
   getPropertyCount,
   getAgentCount,
   getListingCount,
-  getPropertiesByUser,
 } from "../actions/property-action";
 import ProfileActionsMenu from "./profile-actions-menu";
 import { dateFormatter } from "@/lib/date-formatter";

@@ -9,13 +9,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { LogOut, MoreHorizontal, MoreVertical, Pen, Star } from "lucide-react";
+import { LogOut, MoreVertical, Pen, Star } from "lucide-react";
 import Link from "next/link";
 
 import FeaturedListingModal from "./featured-listing-modal";
-import { featuredListingType } from "@/db/schemas/featured-listing-db-schema";
 import RemoveFeaturedListingModal from "./remove-featured-listing-modal";
-import DeleteListingModal from "./exit-property-modal";
 import ExitPropertyModal from "./exit-property-modal";
 
 interface ListingActionSellProps {

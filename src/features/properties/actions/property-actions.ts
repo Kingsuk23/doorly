@@ -13,7 +13,7 @@ import { propertyMember } from "@/db/schemas/property-member-db-schema";
 import { handleError } from "@/lib/api/response";
 import { AppError, ok } from "@/lib/api/result";
 import { auth } from "@/lib/auth/auth";
-import { and, asc, count, eq, inArray, lte, ne, sql } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import {
   descriptionInput,

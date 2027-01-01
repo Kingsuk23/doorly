@@ -12,7 +12,6 @@ import { handleError } from "@/lib/api/response";
 import { ok } from "@/lib/api/result";
 import { db } from "@/db";
 import { PROPERTY_ORDER_BY } from "../services/properties-order-by";
-import { PropertySortValue } from "../constants/property-sort-option";
 import { UserPropertyType } from "../types";
 
 const LIMIT = 6;

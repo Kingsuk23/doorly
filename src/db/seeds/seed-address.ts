@@ -59,7 +59,7 @@ async function reverseGeocode(lat: number, lon: number, apiKey: string) {
   return data.results[0];
 }
 
-async function generateAddresses() {
+export async function generateAddresses() {
   const apiKey = process.env.GEOAPIFY_KEY;
   if (!apiKey) throw new Error("GEOAPIFY_API_KEY is missing");
 
@@ -102,8 +102,3 @@ async function generateAddresses() {
   );
   console.log(`Saved ${unique.size} addresses to seed-data/addresses.json`);
 }
-
-generateAddresses().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});

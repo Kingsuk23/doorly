@@ -1,7 +1,7 @@
 "use client";
 
 import Pagination from "@/features/pagination/components/pagination";
-import { FilterParams, listingRow } from "../types";
+import { FilterParams } from "../types";
 import { useEffect, useState } from "react";
 import { House } from "lucide-react";
 import toast from "react-hot-toast";
@@ -41,7 +41,7 @@ const ListingsList = () => {
       toast.error(error.message);
       return;
     }
-  }, [result]);
+  }, [result, error, isError]);
 
   const listings = result?.success ? result.data.items : [];
   const total = result?.success ? result.data.total : 0;
