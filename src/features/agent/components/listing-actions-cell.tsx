@@ -27,6 +27,7 @@ interface ListingActionSellProps {
     | undefined;
   featured: { id: string } | null;
   propertyId: string;
+  title: string;
 }
 
 const ListingActionCell = ({
@@ -34,6 +35,7 @@ const ListingActionCell = ({
   stepId,
   featured,
   propertyId,
+  title,
 }: ListingActionSellProps) => {
   const [openFeaturedListing, setOpenFeaturedListing] = useState(false);
   const [openRemoveFeaturedListing, setOpenRemoveFeaturedListing] =
@@ -100,6 +102,7 @@ const ListingActionCell = ({
           onOpenChange={setExitProperty}
           listingId={id}
           propertyId={propertyId}
+          title={title}
         />
       )}
     </div>

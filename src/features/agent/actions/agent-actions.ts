@@ -18,6 +18,8 @@ import { auth } from "@/lib/auth/auth";
 import { headers } from "next/headers";
 import { propertyMember } from "@/db/schemas/property-member-db-schema";
 import { propertyAgentInvite } from "@/db/schemas/property-agent-invite-db-schema";
+import { listing } from "@/db/schemas/listing-db-schema";
+import { existPropertyEmail, inngest } from "@/lib/inngest/inngest-client";
 
 export const regAgent = async (body: agentApplyFormInput) => {
   try {
@@ -187,6 +189,64 @@ export const getAllAgents = async (query: string, propertyId: string) => {
       .limit(5);
 
     return ok(foundAgents);
+  } catch (error) {
+    return handleError(error);
+  }
+};
+
+export const deleteListingById = async ({
+  id,
+  propertyId,
+  title,
+}: {
+  id: string;
+  propertyId: string;
+  title: string;
+}) => {
+  try {
+    if (!id) throw new AppError("BAD_REQUEST", "Listing id not found");
+
+    const session = await requireSession();
+
+    const agent = await db.query.agent.findFirst({
+      where: { userId: session.user.id },
+      with: {
+        user: {
+          columns: { name: true },
+        },
+      },
+    });
+
+    if (!agent)
+      throw new AppError(
+        "UNAUTHORIZED",
+        "Your not allowed to perform this action",
+      );
+
+    const [deleteListing] = await db.transaction(async (tx) => {
+      await tx
+        .delete(propertyMember)
+        .where(
+          and(
+            eq(propertyMember.propertyId, propertyId),
+            eq(propertyMember.userId, agent.userId),
+          ),
+        );
+      return await tx
+        .delete(listing)
+        .where(and(eq(listing.agentId, agent.id), eq(listing.id, id)))
+        .returning({ id: listing.id });
+    });
+
+    await inngest.send(
+      existPropertyEmail.create({
+        propertyId,
+        agentName: agent.user?.name ?? "",
+        propertyTitle: title,
+      }),
+    );
+
+    return ok(deleteListing);
   } catch (error) {
     return handleError(error);
   }

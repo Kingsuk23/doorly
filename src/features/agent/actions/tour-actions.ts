@@ -38,7 +38,7 @@ export const getAgentTour = async () => {
   }
 };
 
-export const canalledTour = async (id: string) => {
+export const canalledTour = async ({ id }: { id: string }) => {
   try {
     if (!id) throw new AppError("BAD_REQUEST", "Id is missing");
 

@@ -1,9 +1,12 @@
-import { serve } from 'inngest/next';
+import { serve } from "inngest/next";
 
-import { sendAgentInviteEmail } from '@/lib/inngest/function';
-import { inngest } from '@/lib/inngest/inngest-client';
+import {
+  sendAgentInviteEmail,
+  sendExistPropertyEmail,
+} from "@/lib/inngest/function";
+import { inngest } from "@/lib/inngest/inngest-client";
 
 export const { GET, POST, PUT } = serve({
-    client: inngest,
-    functions: [sendAgentInviteEmail],
+  client: inngest,
+  functions: [sendAgentInviteEmail, sendExistPropertyEmail],
 });

@@ -9,17 +9,20 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { toast } from "react-hot-toast";
-import { deleteListingById } from "@/features/listings/actions/listing-agent-action";
 
 import { Loader } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { deleteListingById } from "../actions/agent-actions";
+import { useQueryClient } from "@tanstack/react-query";
+import { queryKeys } from "inngest";
 
 interface ExitPropertyModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   listingId: string;
   propertyId: string;
+  title: string;
 }
 
 const ExitPropertyModal = ({
@@ -27,7 +30,9 @@ const ExitPropertyModal = ({
   onOpenChange,
   propertyId,
   open,
+  title,
 }: ExitPropertyModalProps) => {
+  const queryClient = useQueryClient();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -36,7 +41,11 @@ const ExitPropertyModal = ({
     setIsLoading(true);
 
     try {
-      const data = await deleteListingById({ id: listingId, propertyId });
+      const data = await deleteListingById({
+        id: listingId,
+        propertyId,
+        title,
+      });
 
       if (!data.success) {
         toast.error(data.error.message);
@@ -44,8 +53,8 @@ const ExitPropertyModal = ({
       }
 
       toast.success("Listing removed from featured");
-
       router.refresh();
+      queryClient.invalidateQueries({ queryKey: ["get_listing_by_user_id"] });
       onOpenChange(false);
     } catch {
       toast.error("Something went wrong. Please try again.");

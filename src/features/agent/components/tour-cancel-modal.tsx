@@ -29,7 +29,9 @@ const TourCancelModal = ({ id }: TourCancelModalProps) => {
   const handleCancel = () =>
     startTransition(async () => {
       try {
-        const result = await canalledTour(id);
+        const result = await canalledTour({
+          id,
+        });
         if (!result.success) {
           toast.error("Could not cancel the tour");
           return;

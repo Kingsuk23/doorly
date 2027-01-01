@@ -61,7 +61,7 @@ const AgentTourCard = ({
               </Link>
             )}
             <div className="ml-auto">
-              <TourCancelModal id={id} />
+              {date && type && <TourCancelModal id={id} />}
             </div>
           </div>
         )}

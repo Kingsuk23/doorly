@@ -1,5 +1,5 @@
 import AroundThisListing from "./around-this-listing";
-import { getPropertyById } from "../actions/property-actions";
+import { getPropertyById, registerView } from "../actions/property-actions";
 import HistoricalWeather from "./historical-weather";
 import ListingOpenHouse from "./listing-open-house";
 import RecommendedHouse from "./recommended-house";
@@ -21,6 +21,7 @@ const ListingDetailsPageContent = async ({
 }: ListingDetailsPageContent) => {
   const { id } = await params;
 
+  await registerView(id);
   const result = await getPropertyById(id);
 
   if (!result.success) {
@@ -39,7 +40,7 @@ const ListingDetailsPageContent = async ({
       <MediaGallery
         medias={media}
         propertyId={id}
-        likedId={property?.favorite[0].id}
+        likedId={property?.favorite[0]?.id}
       />
 
       <div className="grid lg:grid-cols-3 grid-cols-1 gap-2 mt-2 w-full">
@@ -71,6 +72,8 @@ const ListingDetailsPageContent = async ({
               property?.propertyMember.at(0)?.user?.agent?.email ||
               property?.propertyMember.at(0)?.user?.email
             }
+            favoriteCount={property?.favoriteCount}
+            viewCount={property?.viewCount}
             listed_at={listing?.listed_at}
           />
           <ListingOpenHouse openHouses={listing?.openHouse} />

@@ -12,6 +12,10 @@ import { handleError } from "@/lib/api/response";
 import { AppError, ok } from "@/lib/api/result";
 import { auth } from "@/lib/auth/auth";
 import { db } from "@/db";
+import { favorite } from "@/db/schemas/favorite-db-schema";
+import { view } from "@/db/schemas/view-db-schema";
+import { connection } from "next/server";
+import { createHmac } from "node:crypto";
 
 export const getPropertyById = async (id: string) => {
   try {
@@ -60,6 +64,11 @@ export const getPropertyById = async (id: string) => {
         ...(userId && {
           favorite: { where: { userId } },
         }),
+      },
+      extras: {
+        favoriteCount: (p) =>
+          db.$count(favorite, eq(favorite.propertyId, p.id)),
+        viewCount: (p) => db.$count(view, eq(view.propertyId, p.id)),
       },
     });
 
@@ -120,6 +129,48 @@ export const recommendedProperty = async (
       .limit(20);
 
     return ok(recommended);
+  } catch (error) {
+    return handleError(error);
+  }
+};
+
+export const registerView = async (id: string) => {
+  try {
+    await connection();
+
+    const header = await headers();
+
+    const ip =
+      header.get("x-forwarded-for")?.split(",")[0].trim() ||
+      header.get("x-real-ip");
+
+    if (!ip || !id) {
+      throw new AppError("BAD_REQUEST", "Require parameters missing");
+    }
+
+    const ipHash = createHmac("sha256", process.env.SECRET_SALT!)
+      .update(ip)
+      .digest("hex");
+
+    const viewed = await db.query.view.findFirst({
+      where: {
+        view_hash: ipHash,
+      },
+    });
+
+    if (viewed) {
+      return ok(viewed);
+    }
+
+    const newViewer = await db
+      .insert(view)
+      .values({
+        propertyId: id,
+        view_hash: ipHash,
+      })
+      .returning({ id: view.propertyId });
+
+    return ok(newViewer);
   } catch (error) {
     return handleError(error);
   }

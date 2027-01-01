@@ -37,6 +37,7 @@ const ListingCard = ({ listing }: { listing: listingResult }) => {
         featured={listing.featuredListing}
         propertyId={listing.propertyId}
         stepId={listing.listingStepProgress?.stepId}
+        title={listing.title ?? ""}
       />
 
       <div className="flex gap-3 p-2 sm:gap-4">
