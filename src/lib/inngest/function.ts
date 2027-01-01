@@ -1,8 +1,19 @@
 import { db } from "@/db";
-import { existPropertyEmail, inngest, invitePush } from "./inngest-client";
+import {
+  existPropertyEmail,
+  inngest,
+  invitePush,
+  tourBookedEmail,
+  tourCancelledEmail,
+} from "./inngest-client";
 import { agentInviteEmailSender } from "../emails/send-agent-invite-email";
 import { dateFormatter } from "../date-formatter";
 import { agentExistEmailSender } from "../emails/property-exist-email-sender";
+import {
+  bookCancelEmailSender,
+  bookTourEmailSender,
+} from "../emails/tour-email-sender";
+import TourCancelledEmail from "@/components/email/tour/tour-cancelled-email";
 
 export const sendAgentInviteEmail = inngest.createFunction(
   {
@@ -94,6 +105,72 @@ export const sendExistPropertyEmail = inngest.createFunction(
         ownerName: user?.name ?? "",
         propertyTitle,
         agentName,
+      }),
+    );
+  },
+);
+
+export const sendTourBookEmail = inngest.createFunction(
+  {
+    id: "send-tour-book-email",
+    retries: 3,
+    triggers: [tourBookedEmail],
+  },
+  async ({ event, step }) => {
+    const {
+      date,
+      propertyUrl,
+      recipientName,
+      time,
+      propertyTitle,
+      tourType,
+      virtualLink,
+      to,
+    } = event.data;
+
+    await step.run("send-book-tour-email", () =>
+      bookTourEmailSender({
+        date,
+        propertyUrl,
+        recipientName,
+        time,
+        propertyTitle,
+        tourType,
+        virtualLink,
+        to,
+      }),
+    );
+  },
+);
+
+export const sendTourCancelEmail = inngest.createFunction(
+  {
+    id: "send-tour-cancel-email",
+    retries: 3,
+    triggers: [tourCancelledEmail],
+  },
+  async ({ event, step }) => {
+    const {
+      date,
+      propertyUrl,
+      recipientName,
+      time,
+      propertyTitle,
+      tourType,
+      virtualLink,
+      to,
+    } = event.data;
+
+    await step.run("send-book-tour-email", () =>
+      bookCancelEmailSender({
+        date,
+        propertyUrl,
+        recipientName,
+        time,
+        propertyTitle,
+        tourType,
+        virtualLink,
+        to,
       }),
     );
   },

@@ -9,6 +9,9 @@ import { tour } from "@/db/schemas/tour-db-schema";
 import { requireSession } from "@/lib/auth/require-session";
 import { and, eq } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
+import { inngest, tourBookedEmail } from "@/lib/inngest/inngest-client";
+import { format, parseISO } from "date-fns";
+import { formatTime } from "@/lib/format-time";
 
 export const bookTour = async ({
   name,
@@ -43,6 +46,11 @@ export const bookTour = async ({
 
     const { user } = await requireSession();
 
+    const virtual_link =
+      tourType === "virtual"
+        ? `https://meet.jit.si/tour-${randomUUID()}`
+        : null;
+
     if (tourId) {
       const [updatedTour] = await db
         .update(tour)
@@ -54,10 +62,7 @@ export const bookTour = async ({
           note,
           startTime,
           tour_type: tourType,
-          virtual_link:
-            tourType === "virtual"
-              ? `https://meet.jit.si/tour-${randomUUID()}`
-              : null,
+          virtual_link,
         })
         .where(
           and(
@@ -69,6 +74,31 @@ export const bookTour = async ({
         )
         .returning({ id: tour.id });
 
+      const agentInfo = await db.query.user.findFirst({
+        where: {
+          id: agentId,
+        },
+      });
+
+      const listing = await db.query.listing.findFirst({
+        where: {
+          propertyId,
+        },
+      });
+
+      await inngest.send(
+        tourBookedEmail.create({
+          date: format(parseISO(date ?? ""), "EEE, MMM d, yyyy"),
+          time: `${formatTime(startTime ?? "")} – ${formatTime(endTime ?? "")}`,
+          propertyUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/listings/${propertyId}`,
+          propertyTitle: listing?.title ?? "",
+          recipientName: agentInfo?.name ?? "",
+          tourType: tourType ?? "in-person",
+          virtualLink: virtual_link,
+          to: agentInfo?.email ?? "",
+        }),
+      );
+
       return ok(updatedTour);
     }
 
@@ -78,17 +108,9 @@ export const bookTour = async ({
         agentUserId: agentId,
         propertyId,
         userId: user.id,
-        date,
-        startTime,
-        endTime,
         note,
         phone,
         name,
-        tour_type: tourType,
-        virtual_link:
-          tourType === "virtual"
-            ? `https://meet.jit.si/tour-${randomUUID()}`
-            : tourType,
       })
       .returning({ id: tour.id });
 

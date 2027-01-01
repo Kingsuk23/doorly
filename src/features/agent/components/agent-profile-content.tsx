@@ -73,6 +73,7 @@ const AgentProfileContent = async () => {
                   isCancelled={tour.isCancelled}
                   virtual_link={tour.virtual_link}
                   id={tour.id}
+                  createAt={tour.createdAt}
                 />
               ))
             )}

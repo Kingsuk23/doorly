@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Calendar } from "lucide-react";
-import { format, parse } from "date-fns";
+import { format, isAfter, parse, subDays } from "date-fns";
 import Link from "next/link";
 
 interface TourCardProps {
@@ -10,6 +10,7 @@ interface TourCardProps {
   virtual_link?: string | null;
   isCancelled?: boolean | null;
   date: string | null;
+  createAt: Date;
 }
 
 const TourCard = ({
@@ -19,7 +20,11 @@ const TourCard = ({
   type,
   isCancelled,
   virtual_link,
+  createAt,
 }: TourCardProps) => {
+  const isNew = createAt
+    ? isAfter(new Date(createAt), subDays(new Date(), 7))
+    : false;
   return (
     <Card className="flex w-full min-w-0 shrink-0 flex-row items-start gap-3 rounded-lg p-3 transition-colors hover:bg-muted/40">
       <div className="shrink-0 rounded-md bg-muted p-2">
@@ -31,11 +36,18 @@ const TourCard = ({
           <h3 className="truncate font-semibold text-foreground">
             {type === "virtual" ? "Virtual tour" : "On-site tour"}
           </h3>
-          {isCancelled && (
-            <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">
-              Cancelled
-            </span>
-          )}
+          <div className="flex items-center gap-1">
+            {isNew && (
+              <span className="rounded-full bg-green-900/10 px-2 py-0.5 text-xs font-medium text-green-700">
+                New
+              </span>
+            )}
+            {isCancelled && (
+              <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">
+                Cancelled
+              </span>
+            )}
+          </div>
         </div>
 
         <p className="text-sm text-muted-foreground">

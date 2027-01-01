@@ -5,6 +5,9 @@ import { tour } from "@/db/schemas/tour-db-schema";
 import { handleError } from "@/lib/api/response";
 import { AppError, ok } from "@/lib/api/result";
 import { requireSession } from "@/lib/auth/require-session";
+import { formatTime } from "@/lib/format-time";
+import { inngest, tourCancelledEmail } from "@/lib/inngest/inngest-client";
+import { format, parseISO } from "date-fns";
 import { eq } from "drizzle-orm";
 
 export const getAgentTour = async () => {
@@ -59,13 +62,38 @@ export const canalledTour = async ({ id }: { id: string }) => {
       );
     }
 
-    const [updateTour] = await db
+    const updateTour = await db
       .update(tour)
       .set({
         isCancelled: true,
       })
       .where(eq(tour.id, id))
-      .returning({ id: tour.id });
+      .returning();
+
+    const user = await db.query.user.findFirst({
+      where: {
+        id: updateTour.at(0)?.userId ?? "",
+      },
+    });
+
+    const listing = await db.query.listing.findFirst({
+      where: {
+        propertyId: updateTour.at(0)?.propertyId ?? "",
+      },
+    });
+
+    await inngest.send(
+      tourCancelledEmail.create({
+        date: format(parseISO(updateTour[0]?.date ?? ""), "EEE, MMM d, yyyy"),
+        time: `${formatTime(updateTour[0]?.startTime ?? "")} – ${formatTime(updateTour[0]?.endTime ?? "")}`,
+        propertyUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/listings/${updateTour[0]?.propertyId}`,
+        propertyTitle: listing?.title ?? "",
+        recipientName: user?.name ?? "",
+        tourType: updateTour[0]?.tour_type ?? "in-person",
+        virtualLink: updateTour[0]?.virtual_link,
+        to: user?.email ?? "",
+      }),
+    );
 
     return ok(updateTour);
   } catch (error) {
