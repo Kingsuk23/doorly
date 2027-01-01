@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { tour } from "@/db/schemas/tour-db-schema";
 import { handleError } from "@/lib/api/response";
 import { AppError, ok } from "@/lib/api/result";
+import { auth } from "@/lib/auth/auth";
 import { requireSession } from "@/lib/auth/require-session";
 import { formatTime } from "@/lib/format-time";
 import { inngest, tourCancelledEmail } from "@/lib/inngest/inngest-client";
@@ -13,6 +14,22 @@ import { eq } from "drizzle-orm";
 export const getAgentTour = async () => {
   try {
     const session = await requireSession();
+
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          book_tour: ["read"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
 
     if (session.user.role !== "agent") {
       throw new AppError("FORBIDDEN", "Only agents can perform this action.");
@@ -46,6 +63,22 @@ export const canalledTour = async ({ id }: { id: string }) => {
     if (!id) throw new AppError("BAD_REQUEST", "Id is missing");
 
     const session = await requireSession();
+
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          book_tour: ["cancel"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
 
     if (session.user.role !== "agent") {
       throw new AppError("FORBIDDEN", "Only agents can perform this action.");

@@ -8,6 +8,7 @@ import { propertyAgentInvite } from "@/db/schemas/property-agent-invite-db-schem
 import { propertyMember } from "@/db/schemas/property-member-db-schema";
 import { handleError } from "@/lib/api/response";
 import { AppError, ok } from "@/lib/api/result";
+import { auth } from "@/lib/auth/auth";
 import { requireSession } from "@/lib/auth/require-session";
 import { inngest, invitePush } from "@/lib/inngest/inngest-client";
 import { pusher } from "@/lib/pusher/pusher";
@@ -58,6 +59,22 @@ export const createInvite = async ({
   try {
     const session = await requireSession();
 
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          invite: ["create"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
+
     if (!agentUserId || !propertyId) {
       throw new AppError("BAD_REQUEST", "agentId and propertyId are required");
     }
@@ -104,6 +121,22 @@ export const createInvite = async ({
 export const declineInvite = async ({ propertyId }: { propertyId: string }) => {
   try {
     const session = await requireSession();
+
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          invite: ["delete"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
 
     if (!propertyId) {
       throw new AppError("BAD_REQUEST", "propertyId are required");
@@ -164,6 +197,21 @@ export const declineInvite = async ({ propertyId }: { propertyId: string }) => {
 export const acceptInvite = async ({ propertyId }: { propertyId: string }) => {
   try {
     const session = await requireSession();
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          invite: ["accept"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
 
     const foundAgent = await db.query.agent.findFirst({
       where: { userId: session.user.id },

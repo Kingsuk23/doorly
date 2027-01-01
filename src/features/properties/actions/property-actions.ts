@@ -14,7 +14,6 @@ import { handleError } from "@/lib/api/response";
 import { AppError, ok } from "@/lib/api/result";
 import { auth } from "@/lib/auth/auth";
 import { and, eq } from "drizzle-orm";
-import { headers } from "next/headers";
 import {
   descriptionInput,
   descriptionSchema,
@@ -33,9 +32,23 @@ import { requireSession } from "@/lib/auth/require-session";
 
 export const createPropertyDraft = async () => {
   try {
-    const session = await auth.api.getSession({ headers: await headers() });
+    const session = await requireSession();
 
-    if (!session) throw new AppError("UNAUTHORIZED", "Please sign in");
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          property: ["create"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
 
     const [createdProperty] = await db
       .insert(property)
@@ -61,8 +74,7 @@ export const getProperty = async (id: string) => {
   try {
     if (!id) throw new AppError("BAD_REQUEST", "Property id is required");
 
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session) throw new AppError("UNAUTHORIZED", "Please sign in");
+    const session = await requireSession();
 
     const [foundProperty] = await db
       .select({
@@ -108,6 +120,22 @@ export const updatePropertyLocation = async ({
   try {
     if (!id) throw new AppError("BAD_REQUEST", "Property id is required");
     const session = await requireSession();
+
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          property: ["update"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
 
     const [ableToUpdate] = await db
       .select({ id: propertyMember.id })
@@ -297,6 +325,22 @@ export const updatePropertyLayout = async ({
 
     const session = await requireSession();
 
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          property: ["update"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
+
     const [ableToUpdate] = await db
       .select({ id: propertyMember.id })
       .from(propertyMember)
@@ -350,6 +394,22 @@ export const updatePropertyParking = async ({
 
     const session = await requireSession();
 
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          property: ["update"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
+
     const [ableToUpdate] = await db
       .select({ id: propertyMember.id })
       .from(propertyMember)
@@ -401,6 +461,22 @@ export const updatePropertyLegals = async ({
 
     const session = await requireSession();
 
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          property: ["update"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
+
     const [ableToUpdate] = await db
       .select({ id: propertyMember.id })
       .from(propertyMember)
@@ -451,6 +527,22 @@ export const updatePropertyDescription = async ({
 
     const session = await requireSession();
 
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          property: ["update"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
+
     const [ableToUpdate] = await db
       .select({ id: propertyMember.id })
       .from(propertyMember)
@@ -498,6 +590,22 @@ export const updatePropertyReleaseStatus = async ({
 
     const session = await requireSession();
 
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          property: ["update"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
+
     const [ableToUpdate] = await db
       .select({ id: propertyMember.id })
       .from(propertyMember)
@@ -538,6 +646,22 @@ export const deleteProperty = async (id: string) => {
     if (!id) throw new AppError("BAD_REQUEST", "Property id is required");
 
     const session = await requireSession();
+
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: session.user.id,
+        permissions: {
+          property: ["delete"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
 
     const [ableToDelete] = await db
       .select({ id: propertyMember.id })

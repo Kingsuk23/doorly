@@ -12,6 +12,7 @@ import { randomUUID } from "node:crypto";
 import { inngest, tourBookedEmail } from "@/lib/inngest/inngest-client";
 import { format, parseISO } from "date-fns";
 import { formatTime } from "@/lib/format-time";
+import { auth } from "@/lib/auth/auth";
 
 export const bookTour = async ({
   name,
@@ -45,6 +46,22 @@ export const bookTour = async ({
     }
 
     const { user } = await requireSession();
+
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: user.id,
+        permissions: {
+          book_tour: ["create"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
 
     const virtual_link =
       tourType === "virtual"
@@ -141,6 +158,22 @@ export const deleteTour = async ({
     }
 
     const { user } = await requireSession();
+
+    const { error } = await auth.api.userHasPermission({
+      body: {
+        userId: user.id,
+        permissions: {
+          book_tour: ["cancel"],
+        },
+      },
+    });
+
+    if (error) {
+      throw new AppError(
+        "BAD_REQUEST",
+        "Your are not allowed to perform this action",
+      );
+    }
 
     const [deleteTour] = await db
       .delete(tour)
